@@ -1,0 +1,1202 @@
+{
+  "R001": {
+    "restaurant_name": "Chaat Hub 1",
+    "city": "Bengaluru",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/medu-vada.jpg",
+    "alt": "Chaat Hub 1 \u2014 representative South Indian dish (Golden medu vada on banana leaf)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R002": {
+    "restaurant_name": "Dosa Express 2",
+    "city": "Mumbai",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/lemon-rice.jpg",
+    "alt": "Dosa Express 2 \u2014 representative South Indian dish (Yellow South Indian lemon rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R003": {
+    "restaurant_name": "Royal Point 3",
+    "city": "Delhi",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/kung-pao-chicken.jpg",
+    "alt": "Royal Point 3 \u2014 representative Chinese dish (Kung Pao chicken with peanuts)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R004": {
+    "restaurant_name": "Royal Corner 4",
+    "city": "Hyderabad",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/hyderabadi-chicken-biryani.jpg",
+    "alt": "Royal Corner 4 \u2014 representative Biryani dish (Hyderabadi chicken biryani spread)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R005": {
+    "restaurant_name": "Tadka Junction 5",
+    "city": "Pune",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/pani-puri.jpg",
+    "alt": "Tadka Junction 5 \u2014 representative Street Food dish (Crispy pani puri platter)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R006": {
+    "restaurant_name": "Sweet House 6",
+    "city": "Chennai",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/quinoa-salad.jpg",
+    "alt": "Sweet House 6 \u2014 representative Healthy dish (Fresh quinoa and avocado bowl)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R007": {
+    "restaurant_name": "Dosa Junction 7",
+    "city": "Bengaluru",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/rasmalai.jpg",
+    "alt": "Dosa Junction 7 \u2014 representative Desserts dish (Chilled saffron rasmalai)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R008": {
+    "restaurant_name": "Dosa Cafe 8",
+    "city": "Mumbai",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/bhel-puri.jpg",
+    "alt": "Dosa Cafe 8 \u2014 representative Street Food dish (Tangy puffed rice bhel puri)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R009": {
+    "restaurant_name": "Dragon Express 9",
+    "city": "Delhi",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/veg-thali.jpg",
+    "alt": "Dragon Express 9 \u2014 representative North Indian dish (Traditional Indian vegetarian thali)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R010": {
+    "restaurant_name": "Tiffin Hub 10",
+    "city": "Hyderabad",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/medu-vada.jpg",
+    "alt": "Tiffin Hub 10 \u2014 representative South Indian dish (Golden medu vada on banana leaf)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R011": {
+    "restaurant_name": "Desi Darbar 11",
+    "city": "Pune",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/veg-hakka-noodles.jpg",
+    "alt": "Desi Darbar 11 \u2014 representative Chinese dish (Stir-fried vegetable hakka noodles)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R012": {
+    "restaurant_name": "Desi House 12",
+    "city": "Chennai",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/paneer-biryani.jpg",
+    "alt": "Desi House 12 \u2014 representative Biryani dish (Golden paneer biryani with spices)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R013": {
+    "restaurant_name": "Spice Junction 13",
+    "city": "Bengaluru",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/pav-bhaji.jpg",
+    "alt": "Spice Junction 13 \u2014 representative Street Food dish (Buttered Mumbai pav bhaji)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R014": {
+    "restaurant_name": "Urban Kitchen 14",
+    "city": "Mumbai",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/grilled-chicken-bowl.jpg",
+    "alt": "Urban Kitchen 14 \u2014 representative Healthy dish (Grilled chicken quinoa salad)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R015": {
+    "restaurant_name": "Spice Kitchen 15",
+    "city": "Delhi",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/fish-fry.jpg",
+    "alt": "Spice Kitchen 15 \u2014 representative Seafood dish (Crispy spiced masala fish fry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R016": {
+    "restaurant_name": "Spice Kitchen 16",
+    "city": "Hyderabad",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/crab-masala.jpg",
+    "alt": "Spice Kitchen 16 \u2014 representative Seafood dish (Coastal crab masala curry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R017": {
+    "restaurant_name": "Masala Kitchen 17",
+    "city": "Pune",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/rogan-josh.jpg",
+    "alt": "Masala Kitchen 17 \u2014 representative North Indian dish (Rich lamb rogan josh curry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R018": {
+    "restaurant_name": "Masala Junction 18",
+    "city": "Chennai",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/masala-dosa.jpg",
+    "alt": "Masala Junction 18 \u2014 representative South Indian dish (Crispy masala dosa with chutneys)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R019": {
+    "restaurant_name": "Royal Co 19",
+    "city": "Bengaluru",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/egg-fried-rice.jpg",
+    "alt": "Royal Co 19 \u2014 representative Chinese dish (Spicy egg fried rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R020": {
+    "restaurant_name": "Green House 20",
+    "city": "Mumbai",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/egg-biryani.jpg",
+    "alt": "Green House 20 \u2014 representative Biryani dish (Spiced egg biryani with boiled eggs)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R021": {
+    "restaurant_name": "Dosa Cafe 21",
+    "city": "Delhi",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/bhel-puri.jpg",
+    "alt": "Dosa Cafe 21 \u2014 representative Street Food dish (Tangy puffed rice bhel puri)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R022": {
+    "restaurant_name": "Tiffin Express 22",
+    "city": "Hyderabad",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/crab-masala.jpg",
+    "alt": "Tiffin Express 22 \u2014 representative Seafood dish (Coastal crab masala curry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R023": {
+    "restaurant_name": "Chaat Point 23",
+    "city": "Pune",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/fruit-custard.jpg",
+    "alt": "Chaat Point 23 \u2014 representative Desserts dish (Layered mango fruit custard)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R024": {
+    "restaurant_name": "Urban Darbar 24",
+    "city": "Chennai",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/fish-fry.jpg",
+    "alt": "Urban Darbar 24 \u2014 representative Seafood dish (Crispy spiced masala fish fry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R025": {
+    "restaurant_name": "Dosa Co 25",
+    "city": "Bengaluru",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/butter-chicken.jpg",
+    "alt": "Dosa Co 25 \u2014 representative North Indian dish (Creamy butter chicken with rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R026": {
+    "restaurant_name": "Urban Co 26",
+    "city": "Mumbai",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/rava-upma.jpg",
+    "alt": "Urban Co 26 \u2014 representative South Indian dish (Fluffy yellow rava upma with lime)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R027": {
+    "restaurant_name": "Sweet House 27",
+    "city": "Delhi",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/kung-pao-chicken.jpg",
+    "alt": "Sweet House 27 \u2014 representative Chinese dish (Kung Pao chicken with peanuts)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R028": {
+    "restaurant_name": "Urban Express 28",
+    "city": "Hyderabad",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/veg-dum-biryani.jpg",
+    "alt": "Urban Express 28 \u2014 representative Biryani dish (Vegetarian saffron dum biryani)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R029": {
+    "restaurant_name": "Tadka Junction 29",
+    "city": "Pune",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/medu-vada.jpg",
+    "alt": "Tadka Junction 29 \u2014 representative South Indian dish (Golden medu vada on banana leaf)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R030": {
+    "restaurant_name": "Green Express 30",
+    "city": "Chennai",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/millet-khichdi.jpg",
+    "alt": "Green Express 30 \u2014 representative Healthy dish (Homestyle moong and grain khichdi)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R031": {
+    "restaurant_name": "Biryani Express 31",
+    "city": "Bengaluru",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/gulab-jamun.jpg",
+    "alt": "Biryani Express 31 \u2014 representative Desserts dish (Syrup-soaked gulab jamun)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R032": {
+    "restaurant_name": "Dosa Point 32",
+    "city": "Mumbai",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/prawn-curry.jpg",
+    "alt": "Dosa Point 32 \u2014 representative Seafood dish (Coastal prawn curry with rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R033": {
+    "restaurant_name": "Tadka Express 33",
+    "city": "Delhi",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/aloo-paratha.jpg",
+    "alt": "Tadka Express 33 \u2014 representative North Indian dish (Flaky stuffed aloo paratha)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R034": {
+    "restaurant_name": "Chaat Darbar 34",
+    "city": "Hyderabad",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/lemon-rice.jpg",
+    "alt": "Chaat Darbar 34 \u2014 representative South Indian dish (Yellow South Indian lemon rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R035": {
+    "restaurant_name": "Dosa Point 35",
+    "city": "Pune",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/veg-hakka-noodles.jpg",
+    "alt": "Dosa Point 35 \u2014 representative Chinese dish (Stir-fried vegetable hakka noodles)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R036": {
+    "restaurant_name": "Sweet Kitchen 36",
+    "city": "Chennai",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/hyderabadi-chicken-biryani.jpg",
+    "alt": "Sweet Kitchen 36 \u2014 representative Biryani dish (Hyderabadi chicken biryani spread)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R037": {
+    "restaurant_name": "Urban Co 37",
+    "city": "Bengaluru",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/pani-puri.jpg",
+    "alt": "Urban Co 37 \u2014 representative Street Food dish (Crispy pani puri platter)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R038": {
+    "restaurant_name": "Dosa Point 38",
+    "city": "Mumbai",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/millet-khichdi.jpg",
+    "alt": "Dosa Point 38 \u2014 representative Healthy dish (Homestyle moong and grain khichdi)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R039": {
+    "restaurant_name": "Sweet Kitchen 39",
+    "city": "Delhi",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/gulab-jamun.jpg",
+    "alt": "Sweet Kitchen 39 \u2014 representative Desserts dish (Syrup-soaked gulab jamun)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R040": {
+    "restaurant_name": "Sweet Express 40",
+    "city": "Hyderabad",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/crab-masala.jpg",
+    "alt": "Sweet Express 40 \u2014 representative Seafood dish (Coastal crab masala curry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R041": {
+    "restaurant_name": "Dosa House 41",
+    "city": "Pune",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/dal-fry.jpg",
+    "alt": "Dosa House 41 \u2014 representative North Indian dish (Spiced lentil dal with naan)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R042": {
+    "restaurant_name": "Biryani Co 42",
+    "city": "Chennai",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/medu-vada.jpg",
+    "alt": "Biryani Co 42 \u2014 representative South Indian dish (Golden medu vada on banana leaf)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R043": {
+    "restaurant_name": "Grill Co 43",
+    "city": "Bengaluru",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/chole-bhature.jpg",
+    "alt": "Grill Co 43 \u2014 representative North Indian dish (Golden chole bhature plate)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R044": {
+    "restaurant_name": "Chaat Corner 44",
+    "city": "Mumbai",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/paneer-biryani.jpg",
+    "alt": "Chaat Corner 44 \u2014 representative Biryani dish (Golden paneer biryani with spices)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R045": {
+    "restaurant_name": "Chaat Corner 45",
+    "city": "Delhi",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/pav-bhaji.jpg",
+    "alt": "Chaat Corner 45 \u2014 representative Street Food dish (Buttered Mumbai pav bhaji)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R046": {
+    "restaurant_name": "Royal Kitchen 46",
+    "city": "Hyderabad",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/quinoa-salad.jpg",
+    "alt": "Royal Kitchen 46 \u2014 representative Healthy dish (Fresh quinoa and avocado bowl)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R047": {
+    "restaurant_name": "Coastal Point 47",
+    "city": "Pune",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/rasmalai.jpg",
+    "alt": "Coastal Point 47 \u2014 representative Desserts dish (Chilled saffron rasmalai)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R048": {
+    "restaurant_name": "Chaat House 48",
+    "city": "Chennai",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/fish-fry.jpg",
+    "alt": "Chaat House 48 \u2014 representative Seafood dish (Crispy spiced masala fish fry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R049": {
+    "restaurant_name": "Chaat House 49",
+    "city": "Bengaluru",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/dal-fry.jpg",
+    "alt": "Chaat House 49 \u2014 representative North Indian dish (Spiced lentil dal with naan)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R050": {
+    "restaurant_name": "Spice Point 50",
+    "city": "Mumbai",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/pani-puri.jpg",
+    "alt": "Spice Point 50 \u2014 representative Street Food dish (Crispy pani puri platter)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R051": {
+    "restaurant_name": "Dosa Junction 51",
+    "city": "Delhi",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/veg-manchurian.jpg",
+    "alt": "Dosa Junction 51 \u2014 representative Chinese dish (Crispy Indo-Chinese veg manchurian)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R052": {
+    "restaurant_name": "Urban Junction 52",
+    "city": "Hyderabad",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/egg-biryani.jpg",
+    "alt": "Urban Junction 52 \u2014 representative Biryani dish (Spiced egg biryani with boiled eggs)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R053": {
+    "restaurant_name": "Dosa Cafe 53",
+    "city": "Pune",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/bhel-puri.jpg",
+    "alt": "Dosa Cafe 53 \u2014 representative Street Food dish (Tangy puffed rice bhel puri)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R054": {
+    "restaurant_name": "Tiffin Corner 54",
+    "city": "Chennai",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/grilled-chicken-bowl.jpg",
+    "alt": "Tiffin Corner 54 \u2014 representative Healthy dish (Grilled chicken quinoa salad)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R055": {
+    "restaurant_name": "Desi Cafe 55",
+    "city": "Bengaluru",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/chocolate-brownie.jpg",
+    "alt": "Desi Cafe 55 \u2014 representative Desserts dish (Chocolate brownie with ice cream)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R056": {
+    "restaurant_name": "Tadka Cafe 56",
+    "city": "Mumbai",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/prawn-curry.jpg",
+    "alt": "Tadka Cafe 56 \u2014 representative Seafood dish (Coastal prawn curry with rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R057": {
+    "restaurant_name": "Tadka Co 57",
+    "city": "Delhi",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/quinoa-salad.jpg",
+    "alt": "Tadka Co 57 \u2014 representative Healthy dish (Fresh quinoa and avocado bowl)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R058": {
+    "restaurant_name": "Dosa Darbar 58",
+    "city": "Hyderabad",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/rava-upma.jpg",
+    "alt": "Dosa Darbar 58 \u2014 representative South Indian dish (Fluffy yellow rava upma with lime)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R059": {
+    "restaurant_name": "Grill Cafe 59",
+    "city": "Pune",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/veg-hakka-noodles.jpg",
+    "alt": "Grill Cafe 59 \u2014 representative Chinese dish (Stir-fried vegetable hakka noodles)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R060": {
+    "restaurant_name": "Masala House 60",
+    "city": "Chennai",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/mutton-biryani.jpg",
+    "alt": "Masala House 60 \u2014 representative Biryani dish (Spiced mutton biryani in handi)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R061": {
+    "restaurant_name": "Royal Darbar 61",
+    "city": "Bengaluru",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/dabeli.jpg",
+    "alt": "Royal Darbar 61 \u2014 representative Street Food dish (Kutchi dabeli with pomegranate)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R062": {
+    "restaurant_name": "Dragon Point 62",
+    "city": "Mumbai",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/sprouts-chaat.jpg",
+    "alt": "Dragon Point 62 \u2014 representative Healthy dish (Sprouted mung bean chaat)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R063": {
+    "restaurant_name": "Tiffin Darbar 63",
+    "city": "Delhi",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/fruit-custard.jpg",
+    "alt": "Tiffin Darbar 63 \u2014 representative Desserts dish (Layered mango fruit custard)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R064": {
+    "restaurant_name": "Spice House 64",
+    "city": "Hyderabad",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/idli-sambar.jpg",
+    "alt": "Spice House 64 \u2014 representative South Indian dish (Steamed idli served with sambar)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R065": {
+    "restaurant_name": "Desi Darbar 65",
+    "city": "Pune",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/chole-bhature.jpg",
+    "alt": "Desi Darbar 65 \u2014 representative North Indian dish (Golden chole bhature plate)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R066": {
+    "restaurant_name": "Dragon Hub 66",
+    "city": "Chennai",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/lemon-rice.jpg",
+    "alt": "Dragon Hub 66 \u2014 representative South Indian dish (Yellow South Indian lemon rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R067": {
+    "restaurant_name": "Dragon Hub 67",
+    "city": "Bengaluru",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/schezwan-fried-rice.jpg",
+    "alt": "Dragon Hub 67 \u2014 representative Chinese dish (Vegetarian spicy fried rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R068": {
+    "restaurant_name": "Masala Cafe 68",
+    "city": "Mumbai",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/hyderabadi-chicken-biryani.jpg",
+    "alt": "Masala Cafe 68 \u2014 representative Biryani dish (Hyderabadi chicken biryani spread)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R069": {
+    "restaurant_name": "Dragon Kitchen 69",
+    "city": "Delhi",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/pani-puri.jpg",
+    "alt": "Dragon Kitchen 69 \u2014 representative Street Food dish (Crispy pani puri platter)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R070": {
+    "restaurant_name": "Biryani Hub 70",
+    "city": "Hyderabad",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/millet-khichdi.jpg",
+    "alt": "Biryani Hub 70 \u2014 representative Healthy dish (Homestyle moong and grain khichdi)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R071": {
+    "restaurant_name": "Tiffin Cafe 71",
+    "city": "Pune",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/rava-upma.jpg",
+    "alt": "Tiffin Cafe 71 \u2014 representative South Indian dish (Fluffy yellow rava upma with lime)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R072": {
+    "restaurant_name": "Biryani Cafe 72",
+    "city": "Chennai",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/fish-fry.jpg",
+    "alt": "Biryani Cafe 72 \u2014 representative Seafood dish (Crispy spiced masala fish fry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R073": {
+    "restaurant_name": "Tadka Cafe 73",
+    "city": "Bengaluru",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/kadai-paneer.jpg",
+    "alt": "Tadka Cafe 73 \u2014 representative North Indian dish (Kadai paneer with bell peppers)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R074": {
+    "restaurant_name": "Desi Kitchen 74",
+    "city": "Mumbai",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/medu-vada.jpg",
+    "alt": "Desi Kitchen 74 \u2014 representative South Indian dish (Golden medu vada on banana leaf)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R075": {
+    "restaurant_name": "Coastal Corner 75",
+    "city": "Delhi",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/veg-manchurian.jpg",
+    "alt": "Coastal Corner 75 \u2014 representative Chinese dish (Crispy Indo-Chinese veg manchurian)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R076": {
+    "restaurant_name": "Tiffin Express 76",
+    "city": "Hyderabad",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/paneer-biryani.jpg",
+    "alt": "Tiffin Express 76 \u2014 representative Biryani dish (Golden paneer biryani with spices)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R077": {
+    "restaurant_name": "Green Cafe 77",
+    "city": "Pune",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/pav-bhaji.jpg",
+    "alt": "Green Cafe 77 \u2014 representative Street Food dish (Buttered Mumbai pav bhaji)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R078": {
+    "restaurant_name": "Tadka Junction 78",
+    "city": "Chennai",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/veg-thali.jpg",
+    "alt": "Tadka Junction 78 \u2014 representative North Indian dish (Traditional Indian vegetarian thali)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R079": {
+    "restaurant_name": "Spice Kitchen 79",
+    "city": "Bengaluru",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/gulab-jamun.jpg",
+    "alt": "Spice Kitchen 79 \u2014 representative Desserts dish (Syrup-soaked gulab jamun)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R080": {
+    "restaurant_name": "Sweet Point 80",
+    "city": "Mumbai",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/prawn-curry.jpg",
+    "alt": "Sweet Point 80 \u2014 representative Seafood dish (Coastal prawn curry with rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R081": {
+    "restaurant_name": "Sweet Kitchen 81",
+    "city": "Delhi",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/veg-thali.jpg",
+    "alt": "Sweet Kitchen 81 \u2014 representative North Indian dish (Traditional Indian vegetarian thali)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R082": {
+    "restaurant_name": "Green Hub 82",
+    "city": "Hyderabad",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/idli-sambar.jpg",
+    "alt": "Green Hub 82 \u2014 representative South Indian dish (Steamed idli served with sambar)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R083": {
+    "restaurant_name": "Dragon Point 83",
+    "city": "Pune",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/chilli-paneer.jpg",
+    "alt": "Dragon Point 83 \u2014 representative Chinese dish (Glossy Indo-Chinese chilli paneer)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R084": {
+    "restaurant_name": "Tadka Point 84",
+    "city": "Chennai",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/egg-biryani.jpg",
+    "alt": "Tadka Point 84 \u2014 representative Biryani dish (Spiced egg biryani with boiled eggs)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R085": {
+    "restaurant_name": "Sweet Corner 85",
+    "city": "Bengaluru",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/rava-upma.jpg",
+    "alt": "Sweet Corner 85 \u2014 representative South Indian dish (Fluffy yellow rava upma with lime)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R086": {
+    "restaurant_name": "Tadka Co 86",
+    "city": "Mumbai",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/quinoa-salad.jpg",
+    "alt": "Tadka Co 86 \u2014 representative Healthy dish (Fresh quinoa and avocado bowl)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R087": {
+    "restaurant_name": "Dosa Co 87",
+    "city": "Delhi",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/rasmalai.jpg",
+    "alt": "Dosa Co 87 \u2014 representative Desserts dish (Chilled saffron rasmalai)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R088": {
+    "restaurant_name": "Masala Express 88",
+    "city": "Hyderabad",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/crab-masala.jpg",
+    "alt": "Masala Express 88 \u2014 representative Seafood dish (Coastal crab masala curry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R089": {
+    "restaurant_name": "Spice Express 89",
+    "city": "Pune",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/veg-thali.jpg",
+    "alt": "Spice Express 89 \u2014 representative North Indian dish (Traditional Indian vegetarian thali)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R090": {
+    "restaurant_name": "Tiffin Junction 90",
+    "city": "Chennai",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/masala-dosa.jpg",
+    "alt": "Tiffin Junction 90 \u2014 representative South Indian dish (Crispy masala dosa with chutneys)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R091": {
+    "restaurant_name": "Sweet Junction 91",
+    "city": "Bengaluru",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/egg-fried-rice.jpg",
+    "alt": "Sweet Junction 91 \u2014 representative Chinese dish (Spicy egg fried rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R092": {
+    "restaurant_name": "Chaat Darbar 92",
+    "city": "Mumbai",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/chilli-paneer.jpg",
+    "alt": "Chaat Darbar 92 \u2014 representative Chinese dish (Glossy Indo-Chinese chilli paneer)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R093": {
+    "restaurant_name": "Biryani Express 93",
+    "city": "Delhi",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/dabeli.jpg",
+    "alt": "Biryani Express 93 \u2014 representative Street Food dish (Kutchi dabeli with pomegranate)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R094": {
+    "restaurant_name": "Spice House 94",
+    "city": "Hyderabad",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/grilled-chicken-bowl.jpg",
+    "alt": "Spice House 94 \u2014 representative Healthy dish (Grilled chicken quinoa salad)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R095": {
+    "restaurant_name": "Urban Express 95",
+    "city": "Pune",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/chocolate-brownie.jpg",
+    "alt": "Urban Express 95 \u2014 representative Desserts dish (Chocolate brownie with ice cream)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R096": {
+    "restaurant_name": "Biryani Hub 96",
+    "city": "Chennai",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/fish-fry.jpg",
+    "alt": "Biryani Hub 96 \u2014 representative Seafood dish (Crispy spiced masala fish fry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R097": {
+    "restaurant_name": "Dosa Junction 97",
+    "city": "Bengaluru",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/rogan-josh.jpg",
+    "alt": "Dosa Junction 97 \u2014 representative North Indian dish (Rich lamb rogan josh curry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R098": {
+    "restaurant_name": "Dosa Junction 98",
+    "city": "Mumbai",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/lemon-rice.jpg",
+    "alt": "Dosa Junction 98 \u2014 representative South Indian dish (Yellow South Indian lemon rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R099": {
+    "restaurant_name": "Coastal Co 99",
+    "city": "Delhi",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/fish-fry.jpg",
+    "alt": "Coastal Co 99 \u2014 representative Seafood dish (Crispy spiced masala fish fry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R100": {
+    "restaurant_name": "Masala Point 100",
+    "city": "Hyderabad",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/mutton-biryani.jpg",
+    "alt": "Masala Point 100 \u2014 representative Biryani dish (Spiced mutton biryani in handi)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R101": {
+    "restaurant_name": "Dosa Darbar 101",
+    "city": "Pune",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/dabeli.jpg",
+    "alt": "Dosa Darbar 101 \u2014 representative Street Food dish (Kutchi dabeli with pomegranate)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R102": {
+    "restaurant_name": "Coastal Express 102",
+    "city": "Chennai",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/grilled-chicken-bowl.jpg",
+    "alt": "Coastal Express 102 \u2014 representative Healthy dish (Grilled chicken quinoa salad)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R103": {
+    "restaurant_name": "Green Cafe 103",
+    "city": "Bengaluru",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/chocolate-brownie.jpg",
+    "alt": "Green Cafe 103 \u2014 representative Desserts dish (Chocolate brownie with ice cream)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R104": {
+    "restaurant_name": "Chaat Express 104",
+    "city": "Mumbai",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/prawn-curry.jpg",
+    "alt": "Chaat Express 104 \u2014 representative Seafood dish (Coastal prawn curry with rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R105": {
+    "restaurant_name": "Spice Junction 105",
+    "city": "Delhi",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/rogan-josh.jpg",
+    "alt": "Spice Junction 105 \u2014 representative North Indian dish (Rich lamb rogan josh curry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R106": {
+    "restaurant_name": "Tadka House 106",
+    "city": "Hyderabad",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/grilled-chicken-bowl.jpg",
+    "alt": "Tadka House 106 \u2014 representative Healthy dish (Grilled chicken quinoa salad)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R107": {
+    "restaurant_name": "Masala Express 107",
+    "city": "Pune",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/veg-hakka-noodles.jpg",
+    "alt": "Masala Express 107 \u2014 representative Chinese dish (Stir-fried vegetable hakka noodles)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R108": {
+    "restaurant_name": "Grill Darbar 108",
+    "city": "Chennai",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/hyderabadi-chicken-biryani.jpg",
+    "alt": "Grill Darbar 108 \u2014 representative Biryani dish (Hyderabadi chicken biryani spread)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R109": {
+    "restaurant_name": "Urban Junction 109",
+    "city": "Bengaluru",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/pani-puri.jpg",
+    "alt": "Urban Junction 109 \u2014 representative Street Food dish (Crispy pani puri platter)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R110": {
+    "restaurant_name": "Urban Darbar 110",
+    "city": "Mumbai",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/sprouts-chaat.jpg",
+    "alt": "Urban Darbar 110 \u2014 representative Healthy dish (Sprouted mung bean chaat)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R111": {
+    "restaurant_name": "Sweet Co 111",
+    "city": "Delhi",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/fruit-custard.jpg",
+    "alt": "Sweet Co 111 \u2014 representative Desserts dish (Layered mango fruit custard)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R112": {
+    "restaurant_name": "Coastal Corner 112",
+    "city": "Hyderabad",
+    "cuisine": "Seafood",
+    "image": "/images/dishes/crab-masala.jpg",
+    "alt": "Coastal Corner 112 \u2014 representative Seafood dish (Coastal crab masala curry)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R113": {
+    "restaurant_name": "Coastal Kitchen 113",
+    "city": "Pune",
+    "cuisine": "North Indian",
+    "image": "/images/dishes/butter-chicken.jpg",
+    "alt": "Coastal Kitchen 113 \u2014 representative North Indian dish (Creamy butter chicken with rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R114": {
+    "restaurant_name": "Coastal Point 114",
+    "city": "Chennai",
+    "cuisine": "South Indian",
+    "image": "/images/dishes/medu-vada.jpg",
+    "alt": "Coastal Point 114 \u2014 representative South Indian dish (Golden medu vada on banana leaf)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R115": {
+    "restaurant_name": "Urban Point 115",
+    "city": "Bengaluru",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/schezwan-fried-rice.jpg",
+    "alt": "Urban Point 115 \u2014 representative Chinese dish (Vegetarian spicy fried rice)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R116": {
+    "restaurant_name": "Tiffin Co 116",
+    "city": "Mumbai",
+    "cuisine": "Biryani",
+    "image": "/images/dishes/paneer-biryani.jpg",
+    "alt": "Tiffin Co 116 \u2014 representative Biryani dish (Golden paneer biryani with spices)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R117": {
+    "restaurant_name": "Dragon Corner 117",
+    "city": "Delhi",
+    "cuisine": "Street Food",
+    "image": "/images/dishes/pav-bhaji.jpg",
+    "alt": "Dragon Corner 117 \u2014 representative Street Food dish (Buttered Mumbai pav bhaji)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R118": {
+    "restaurant_name": "Biryani Corner 118",
+    "city": "Hyderabad",
+    "cuisine": "Healthy",
+    "image": "/images/dishes/sprouts-chaat.jpg",
+    "alt": "Biryani Corner 118 \u2014 representative Healthy dish (Sprouted mung bean chaat)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R119": {
+    "restaurant_name": "Urban Kitchen 119",
+    "city": "Pune",
+    "cuisine": "Desserts",
+    "image": "/images/dishes/fruit-custard.jpg",
+    "alt": "Urban Kitchen 119 \u2014 representative Desserts dish (Layered mango fruit custard)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  },
+  "R120": {
+    "restaurant_name": "Urban Point 120",
+    "city": "Chennai",
+    "cuisine": "Chinese",
+    "image": "/images/dishes/kung-pao-chicken.jpg",
+    "alt": "Urban Point 120 \u2014 representative Chinese dish (Kung Pao chicken with peanuts)",
+    "source_type": "representative_cuisine_dish",
+    "is_actual_premises": false,
+    "status": "verified_representative"
+  }
+}
