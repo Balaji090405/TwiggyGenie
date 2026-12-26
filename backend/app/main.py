@@ -68,10 +68,16 @@ def create_app(
         lifespan=lifespan,
     )
 
+    allow_wildcard = "*" in settings.allowed_origins
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.allowed_origins,
-        allow_credentials=("*" not in settings.allowed_origins),
+        allow_origin_regex=(
+            None
+            if allow_wildcard
+            else r"^https://twiggy-genie-[a-z0-9]+-dev-9aca\.vercel\.app$"
+        ),
+        allow_credentials=not allow_wildcard,
         allow_methods=["*"],
         allow_headers=["*"],
         expose_headers=["Mcp-Session-Id"],

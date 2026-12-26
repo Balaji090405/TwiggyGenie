@@ -38,6 +38,7 @@ export default function Home() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [chatStatus, setChatStatus] = useState<ChatStatus | null>(null);
   const [apiHealthy, setApiHealthy] = useState<boolean | null>(null);
+  const [apiStatusMessage, setApiStatusMessage] = useState<string | null>(null);
   const [toast, setToast] = useState<{
     message: string;
     tone: "success" | "error";
@@ -62,63 +63,135 @@ export default function Home() {
     setOrders(o);
   }, []);
 
+  const checkApiHealth = useCallback(async (resetIndicator = false) => {
+    if (resetIndicator) {
+      setApiHealthy(null);
+      setApiStatusMessage(null);
+    }
+    try {
+      const [h, cs] = await Promise.all([
+        twiggyApi.health(),
+        twiggyApi.chatStatus().catch(() => null),
+      ]);
+      const ok = h.status === "ok";
+      setApiHealthy(ok);
+      if (cs) setChatStatus(cs);
+      if (!ok) {
+        setApiStatusMessage("Backend reported a degraded status.");
+      }
+    } catch (err) {
+      setApiHealthy(false);
+      setApiStatusMessage(
+        err instanceof Error
+          ? err.message
+          : "Unable to reach the backend API.",
+      );
+    }
+  }, []);
+
   useEffect(() => {
-    const init = async () => {
+    let cancelled = false;
+    // Kick off health check in the background — never block login/signup UI on cold starts.
+    const healthProbe = async () => {
       try {
         const [h, cs] = await Promise.all([
           twiggyApi.health(),
-          twiggyApi.chatStatus(),
+          twiggyApi.chatStatus().catch(() => null),
         ]);
-        setApiHealthy(h.status === "ok");
-        setChatStatus(cs);
-      } catch {
+        if (cancelled) return;
+        const ok = h.status === "ok";
+        setApiHealthy(ok);
+        if (cs) setChatStatus(cs);
+        if (!ok) {
+          setApiStatusMessage("Backend reported a degraded status.");
+        }
+      } catch (err) {
+        if (cancelled) return;
         setApiHealthy(false);
+        setApiStatusMessage(
+          err instanceof Error
+            ? err.message
+            : "Unable to reach the backend API.",
+        );
       }
-
-      if (typeof window !== "undefined") {
-        // Capture OAuth JWT delivered via URL fragment (never sent to logs or Referer) and immediately strip it.
-        const hash = window.location.hash;
-        if (hash && hash.includes("oauth_token=")) {
-          const params = new URLSearchParams(hash.slice(1));
-          const oauthTok = params.get("oauth_token");
-          if (oauthTok) {
-            setStoredToken(oauthTok);
-          }
-          window.history.replaceState(null, "", window.location.pathname + window.location.search);
-        }
-        const searchParams = new URLSearchParams(window.location.search);
-        const errParam = searchParams.get("auth_error");
-        if (errParam) {
-          setAuthError(errParam);
-          searchParams.delete("auth_error");
-          const cleanQs = searchParams.toString();
-          window.history.replaceState(
-            null,
-            "",
-            window.location.pathname + (cleanQs ? `?${cleanQs}` : ""),
-          );
-        }
-      }
-
-      if (getStoredToken()) {
-        try {
-          const me = await twiggyApi.me();
-          setUser(me);
-          await loadUserData();
-        } catch {
-          setStoredToken(null);
-        }
-      }
-      if (typeof window !== "undefined") {
-        const grp = new URLSearchParams(window.location.search).get("group");
-        if (grp) {
-          setInitialGroupToken(grp);
-          setTab("groups");
-        }
-      }
-      setBooting(false);
     };
-    init();
+    void healthProbe();
+
+    const init = async () => {
+      try {
+        if (typeof window !== "undefined") {
+          // Capture OAuth JWT delivered via URL fragment (never sent to logs or Referer) and immediately strip it.
+          const hash = window.location.hash;
+          if (hash && hash.includes("oauth_token=")) {
+            const params = new URLSearchParams(hash.slice(1));
+            const oauthTok = params.get("oauth_token");
+            if (oauthTok) {
+              setStoredToken(oauthTok);
+            }
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+          const searchParams = new URLSearchParams(window.location.search);
+          const errParam = searchParams.get("auth_error");
+          if (errParam) {
+            setAuthError(errParam);
+            searchParams.delete("auth_error");
+            const cleanQs = searchParams.toString();
+            window.history.replaceState(
+              null,
+              "",
+              window.location.pathname + (cleanQs ? `?${cleanQs}` : ""),
+            );
+          }
+          const grp = searchParams.get("group");
+          if (grp) {
+            setInitialGroupToken(grp);
+            setTab("groups");
+          }
+        }
+
+        const existingToken = getStoredToken();
+        if (existingToken) {
+          try {
+            const me = await twiggyApi.me();
+            if (!cancelled) {
+              setUser(me);
+              await loadUserData().catch((err) => {
+                console.error("[Twiggy] Initial cart/orders load failed:", err);
+              });
+            }
+          } catch (err) {
+            console.error("[Twiggy] Session restore failed:", err);
+            const status = (err as { status?: number })?.status;
+            // Only drop stored token on explicit auth failure; keep it on transient timeout/network error.
+            if (status === 401 || status === 403) {
+              setStoredToken(null);
+            } else if (!cancelled) {
+              setAuthError(
+                "Could not verify your session right now. Please sign in or retry once the server is ready.",
+              );
+            }
+          }
+        }
+      } catch (err) {
+        console.error("[Twiggy] Startup error:", err);
+      } finally {
+        if (!cancelled) {
+          setBooting(false);
+        }
+      }
+    };
+
+    // Absolute safety cap so splash screen can never remain visible indefinitely.
+    const safetyTimer = setTimeout(() => {
+      if (!cancelled) setBooting(false);
+    }, 10_000);
+
+    void init().finally(() => clearTimeout(safetyTimer));
+
+    return () => {
+      cancelled = true;
+      clearTimeout(safetyTimer);
+    };
   }, [loadUserData]);
 
   useEffect(() => {
@@ -139,8 +212,17 @@ export default function Home() {
 
   const handleAuthenticated = async (authedUser: User) => {
     setUser(authedUser);
-    await loadUserData();
+    setAuthError(null);
     setTab("discover");
+    try {
+      await loadUserData();
+    } catch (err) {
+      console.error("[Twiggy] Post-auth data load failed:", err);
+      showToast(
+        err instanceof Error ? err.message : "Could not load cart or orders yet.",
+        "error",
+      );
+    }
   };
 
   const handleLogout = () => {
@@ -172,22 +254,36 @@ export default function Home() {
         <header className="sticky top-0 z-20 border-b border-border bg-surface/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
             <BrandLogo />
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted">
+            <div className="flex items-center gap-2">
               <span
-                className={`h-2 w-2 rounded-full ${
-                  apiHealthy
-                    ? "bg-emerald-500"
-                    : apiHealthy === false
-                      ? "bg-rose-500"
-                      : "bg-zinc-300"
-                }`}
-              />
-              {apiHealthy
-                ? "Live API ready"
-                : apiHealthy === false
-                  ? "API offline"
-                  : "Connecting…"}
-            </span>
+                title={apiStatusMessage || undefined}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted"
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    apiHealthy
+                      ? "bg-emerald-500"
+                      : apiHealthy === false
+                        ? "bg-rose-500"
+                        : "bg-amber-400 animate-pulse"
+                  }`}
+                />
+                {apiHealthy
+                  ? "Live API ready"
+                  : apiHealthy === false
+                    ? "API offline"
+                    : "Connecting…"}
+              </span>
+              {apiHealthy === false && (
+                <button
+                  type="button"
+                  onClick={() => void checkApiHealth(true)}
+                  className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-brand transition hover:border-brand hover:bg-brand-soft"
+                >
+                  Retry
+                </button>
+              )}
+            </div>
           </div>
         </header>
 

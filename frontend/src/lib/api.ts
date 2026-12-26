@@ -22,18 +22,29 @@ const API_BASE_URL = (
 ).replace(/\/$/, "");
 
 const TOKEN_STORAGE_KEY = "twiggy_jwt_token";
+const DEFAULT_TIMEOUT_MS = 20_000;
+const HEALTH_TIMEOUT_MS = 12_000;
+const CHAT_TIMEOUT_MS = 45_000;
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
-  return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+  try {
+    return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function setStoredToken(token: string | null): void {
   if (typeof window === "undefined") return;
-  if (token) {
-    window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
-  } else {
-    window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+  try {
+    if (token) {
+      window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors (e.g. restricted browsing mode).
   }
 }
 
@@ -49,6 +60,7 @@ async function apiRequest<T>(
   path: string,
   options: RequestInit = {},
   auth = true,
+  timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<T> {
   const headers = new Headers(options.headers || {});
   if (options.body && !headers.has("Content-Type")) {
@@ -59,10 +71,30 @@ async function apiRequest<T>(
     if (token) headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers,
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  if (options.signal) {
+    if (options.signal.aborted) controller.abort();
+    else options.signal.addEventListener("abort", () => controller.abort(), { once: true });
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers,
+      signal: controller.signal,
+    });
+  } catch (err) {
+    const isAbort = err instanceof Error && err.name === "AbortError";
+    const msg = isAbort
+      ? `Request timed out after ${Math.round(timeoutMs / 1000)}s. The backend may be waking up.`
+      : "Unable to reach the backend API. Please check your connection and try again.";
+    console.error(`[Twiggy API] ${options.method || "GET"} ${path} failed:`, isAbort ? "timeout" : err);
+    throw new ApiError(isAbort ? 408 : 0, msg);
+  } finally {
+    clearTimeout(timer);
+  }
 
   if (!response.ok) {
     let detail = `Request failed (${response.status})`;
@@ -90,9 +122,11 @@ export const twiggyApi = {
       "/health",
       {},
       false,
+      HEALTH_TIMEOUT_MS,
     ),
 
-  chatStatus: () => apiRequest<ChatStatus>("/api/chat/status", {}, false),
+  chatStatus: () =>
+    apiRequest<ChatStatus>("/api/chat/status", {}, false, HEALTH_TIMEOUT_MS),
 
   authProviders: () =>
     apiRequest<{
@@ -224,10 +258,15 @@ export const twiggyApi = {
     apiRequest<Order>(`/api/orders/${orderId}/cancel`, { method: "POST" }),
 
   sendChat: (message: string, sessionId?: string | null) =>
-    apiRequest<ChatResponse>("/api/chat", {
-      method: "POST",
-      body: JSON.stringify({ message, session_id: sessionId || null }),
-    }),
+    apiRequest<ChatResponse>(
+      "/api/chat",
+      {
+        method: "POST",
+        body: JSON.stringify({ message, session_id: sessionId || null }),
+      },
+      true,
+      CHAT_TIMEOUT_MS,
+    ),
 
   sendChatStream: async (
     message: string,
