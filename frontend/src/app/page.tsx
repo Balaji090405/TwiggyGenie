@@ -37,7 +37,9 @@ export default function Home() {
   const [cart, setCart] = useState<Cart | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [chatStatus, setChatStatus] = useState<ChatStatus | null>(null);
-  const [apiHealthy, setApiHealthy] = useState<boolean | null>(null);
+  const [apiState, setApiState] = useState<
+    "connecting" | "waking" | "connected" | "timeout" | "degraded" | "offline"
+  >("connecting");
   const [apiStatusMessage, setApiStatusMessage] = useState<string | null>(null);
   const [toast, setToast] = useState<{
     message: string;
@@ -65,33 +67,44 @@ export default function Home() {
 
   const checkApiHealth = useCallback(async (resetIndicator = false) => {
     if (resetIndicator) {
-      setApiHealthy(null);
+      setApiState("connecting");
       setApiStatusMessage(null);
     }
+    const wakingTimer = setTimeout(() => {
+      setApiState((prev) => (prev === "connecting" ? "waking" : prev));
+    }, 3500);
     try {
       const [h, cs] = await Promise.all([
         twiggyApi.health(),
         twiggyApi.chatStatus().catch(() => null),
       ]);
       const ok = h.status === "ok";
-      setApiHealthy(ok);
+      setApiState(ok ? "connected" : "degraded");
       if (cs) setChatStatus(cs);
-      if (!ok) {
-        setApiStatusMessage("Backend reported a degraded status.");
-      }
+      setApiStatusMessage(
+        ok ? null : "Backend is up, but database reported unavailable.",
+      );
     } catch (err) {
-      setApiHealthy(false);
+      const status = (err as { status?: number })?.status;
+      setApiState(status === 408 ? "timeout" : status && status >= 500 ? "degraded" : "offline");
       setApiStatusMessage(
         err instanceof Error
           ? err.message
           : "Unable to reach the backend API.",
       );
+    } finally {
+      clearTimeout(wakingTimer);
     }
   }, []);
 
   useEffect(() => {
     let cancelled = false;
     // Kick off health check in the background — never block login/signup UI on cold starts.
+    const wakingTimer = setTimeout(() => {
+      if (!cancelled) {
+        setApiState((prev) => (prev === "connecting" ? "waking" : prev));
+      }
+    }, 3500);
     const healthProbe = async () => {
       try {
         const [h, cs] = await Promise.all([
@@ -100,19 +113,22 @@ export default function Home() {
         ]);
         if (cancelled) return;
         const ok = h.status === "ok";
-        setApiHealthy(ok);
+        setApiState(ok ? "connected" : "degraded");
         if (cs) setChatStatus(cs);
-        if (!ok) {
-          setApiStatusMessage("Backend reported a degraded status.");
-        }
+        setApiStatusMessage(
+          ok ? null : "Backend is up, but database reported unavailable.",
+        );
       } catch (err) {
         if (cancelled) return;
-        setApiHealthy(false);
+        const status = (err as { status?: number })?.status;
+        setApiState(status === 408 ? "timeout" : status && status >= 500 ? "degraded" : "offline");
         setApiStatusMessage(
           err instanceof Error
             ? err.message
             : "Unable to reach the backend API.",
         );
+      } finally {
+        clearTimeout(wakingTimer);
       }
     };
     void healthProbe();
@@ -191,6 +207,7 @@ export default function Home() {
     return () => {
       cancelled = true;
       clearTimeout(safetyTimer);
+      clearTimeout(wakingTimer);
     };
   }, [loadUserData]);
 
@@ -261,20 +278,26 @@ export default function Home() {
               >
                 <span
                   className={`h-2 w-2 rounded-full ${
-                    apiHealthy
+                    apiState === "connected"
                       ? "bg-emerald-500"
-                      : apiHealthy === false
-                        ? "bg-rose-500"
-                        : "bg-amber-400 animate-pulse"
+                      : apiState === "connecting" || apiState === "waking"
+                        ? "bg-amber-400 animate-pulse"
+                        : "bg-rose-500"
                   }`}
                 />
-                {apiHealthy
+                {apiState === "connected"
                   ? "Live API ready"
-                  : apiHealthy === false
-                    ? "API offline"
-                    : "Connecting…"}
+                  : apiState === "waking"
+                    ? "Server waking up…"
+                    : apiState === "connecting"
+                      ? "Connecting…"
+                      : apiState === "timeout"
+                        ? "Request timed out"
+                        : apiState === "degraded"
+                          ? "Server error"
+                          : "API offline"}
               </span>
-              {apiHealthy === false && (
+              {(apiState === "offline" || apiState === "timeout" || apiState === "degraded") && (
                 <button
                   type="button"
                   onClick={() => void checkApiHealth(true)}

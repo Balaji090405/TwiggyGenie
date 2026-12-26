@@ -3,8 +3,10 @@
 from contextlib import asynccontextmanager
 import logging
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.auth import auth_router, profile_router
 from app.api.cart import router as cart_router
@@ -44,14 +46,17 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
         if initialize_db:
-            init_db()
-            if settings.auto_import_dataset:
-                try:
-                    with SessionLocal() as db:
-                        seed_info = ensure_dataset_seeded_if_empty(db, PROJECT_ROOT / "dataset")
-                        logger.info("Startup dataset check: %s", seed_info)
-                except Exception as exc:
-                    logger.warning("Startup dataset auto-import skipped: %s", exc)
+            try:
+                init_db()
+                if settings.auto_import_dataset:
+                    try:
+                        with SessionLocal() as db:
+                            seed_info = ensure_dataset_seeded_if_empty(db, PROJECT_ROOT / "dataset")
+                            logger.info("Startup dataset check: %s", seed_info)
+                    except Exception as exc:
+                        logger.warning("Startup dataset auto-import skipped: %s", type(exc).__name__)
+            except Exception as exc:
+                logger.error("Startup DB initialization failed: %s", type(exc).__name__)
         if run_simulator:
             simulator.start()
         async with mcp_server.session_manager.run():
@@ -67,6 +72,14 @@ def create_app(
         description="Commerce API and Streamable HTTP MCP Server for Twiggy.",
         lifespan=lifespan,
     )
+
+    @app.exception_handler(SQLAlchemyError)
+    async def _handle_db_error(_request: Request, exc: SQLAlchemyError) -> JSONResponse:
+        logger.error("Database error during request: %s", type(exc).__name__)
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Database temporarily unavailable. Please retry shortly."},
+        )
 
     allow_wildcard = "*" in settings.allowed_origins
     app.add_middleware(

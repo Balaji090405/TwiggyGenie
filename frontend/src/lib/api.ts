@@ -48,12 +48,38 @@ export function setStoredToken(token: string | null): void {
   }
 }
 
+export type ApiErrorKind =
+  | "timeout"
+  | "network"
+  | "auth"
+  | "validation"
+  | "server"
+  | "http";
+
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  kind: ApiErrorKind;
+  constructor(status: number, message: string, kind: ApiErrorKind = "http") {
     super(message);
     this.status = status;
+    this.kind = kind;
   }
+}
+
+const TRANSIENT_HTTP_STATUSES = new Set([502, 503, 504]);
+const MAX_SAFE_GET_RETRIES = 2;
+const RETRY_BASE_DELAY_MS = 600;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function classifyHttpError(status: number): ApiErrorKind {
+  if (status === 401 || status === 403) return "auth";
+  if (status === 408) return "timeout";
+  if (status === 400 || status === 422) return "validation";
+  if (status >= 500) return "server";
+  return "http";
 }
 
 async function apiRequest<T>(
@@ -61,7 +87,16 @@ async function apiRequest<T>(
   options: RequestInit = {},
   auth = true,
   timeoutMs = DEFAULT_TIMEOUT_MS,
+  maxRetries?: number,
 ): Promise<T> {
+  const method = (options.method || "GET").toUpperCase();
+  // Only retry strictly idempotent GET/HEAD requests — never POST/PUT/DELETE (prevents duplicate orders/signups).
+  const isSafeRetryable = method === "GET" || method === "HEAD";
+  const allowedRetries =
+    maxRetries !== undefined
+      ? (isSafeRetryable ? maxRetries : 0)
+      : (isSafeRetryable ? MAX_SAFE_GET_RETRIES : 0);
+
   const headers = new Headers(options.headers || {});
   if (options.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
@@ -71,62 +106,82 @@ async function apiRequest<T>(
     if (token) headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  if (options.signal) {
-    if (options.signal.aborted) controller.abort();
-    else options.signal.addEventListener("abort", () => controller.abort(), { once: true });
-  }
-
-  let response: Response;
-  try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
-      ...options,
-      headers,
-      signal: controller.signal,
-    });
-  } catch (err) {
-    const isAbort = err instanceof Error && err.name === "AbortError";
-    const msg = isAbort
-      ? `Request timed out after ${Math.round(timeoutMs / 1000)}s. The backend may be waking up.`
-      : "Unable to reach the backend API. Please check your connection and try again.";
-    console.error(`[Twiggy API] ${options.method || "GET"} ${path} failed:`, isAbort ? "timeout" : err);
-    throw new ApiError(isAbort ? 408 : 0, msg);
-  } finally {
-    clearTimeout(timer);
-  }
-
-  if (!response.ok) {
-    let detail = `Request failed (${response.status})`;
-    try {
-      const data = await response.json();
-      if (typeof data?.detail === "string") {
-        detail = data.detail;
-      } else if (Array.isArray(data?.detail) && data.detail[0]?.msg) {
-        detail = data.detail[0].msg;
-      }
-    } catch {
-      // Keep default status detail.
+  let lastError: ApiError | null = null;
+  for (let attempt = 0; attempt <= allowedRetries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    if (options.signal) {
+      if (options.signal.aborted) controller.abort();
+      else options.signal.addEventListener("abort", () => controller.abort(), { once: true });
     }
-    throw new ApiError(response.status, detail);
+
+    let response: Response;
+    try {
+      response = await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        headers,
+        signal: controller.signal,
+      });
+    } catch (err) {
+      const isAbort = err instanceof Error && err.name === "AbortError";
+      const msg = isAbort
+        ? `Request timed out after ${Math.round(timeoutMs / 1000)}s. The server may be waking up.`
+        : "Unable to reach the backend API. Please check your connection and try again.";
+      lastError = new ApiError(isAbort ? 408 : 0, msg, isAbort ? "timeout" : "network");
+      if (attempt < allowedRetries && !options.signal?.aborted) {
+        await sleep(RETRY_BASE_DELAY_MS * Math.pow(2, attempt));
+        continue;
+      }
+      console.error(`[Twiggy API] ${method} ${path} failed:`, isAbort ? "timeout" : err);
+      throw lastError;
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (!response.ok) {
+      let detail = `Request failed (${response.status})`;
+      try {
+        const data = await response.json();
+        if (typeof data?.detail === "string") {
+          detail = data.detail;
+        } else if (Array.isArray(data?.detail) && data.detail[0]?.msg) {
+          detail = data.detail[0].msg;
+        }
+      } catch {
+        // Keep default status detail.
+      }
+      lastError = new ApiError(response.status, detail, classifyHttpError(response.status));
+      if (
+        TRANSIENT_HTTP_STATUSES.has(response.status) &&
+        attempt < allowedRetries &&
+        !options.signal?.aborted
+      ) {
+        await sleep(RETRY_BASE_DELAY_MS * Math.pow(2, attempt));
+        continue;
+      }
+      throw lastError;
+    }
+
+    return response.json() as Promise<T>;
   }
 
-  return response.json() as Promise<T>;
+  throw lastError || new ApiError(0, "Request failed after retries.", "network");
 }
 
 export const twiggyApi = {
   baseUrl: API_BASE_URL,
 
   health: () =>
-    apiRequest<{ status: string; version: string; database: { status: string } }>(
+    apiRequest<{ status: string; version: string; database: { status: string; dialect?: string } }>(
       "/health",
       {},
       false,
       HEALTH_TIMEOUT_MS,
+      1,
     ),
 
   chatStatus: () =>
-    apiRequest<ChatStatus>("/api/chat/status", {}, false, HEALTH_TIMEOUT_MS),
+    apiRequest<ChatStatus>("/api/chat/status", {}, false, HEALTH_TIMEOUT_MS, 1),
 
   authProviders: () =>
     apiRequest<{

@@ -1,6 +1,7 @@
 """SQLAlchemy database engine, session factory, base model, and schema init."""
 
 from collections.abc import Generator
+import logging
 from typing import Any
 
 from sqlalchemy import create_engine, event, text
@@ -9,14 +10,20 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.config import get_settings
 
+logger = logging.getLogger("twiggy.database")
 settings = get_settings()
 
 
 def _build_engine_kwargs(database_url: str) -> dict[str, Any]:
-    """Build dialect-aware SQLAlchemy engine options."""
+    """Build dialect-aware SQLAlchemy engine options for SQLite and Neon PostgreSQL."""
     kwargs: dict[str, Any] = {"pool_pre_ping": True}
     if database_url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30.0}
+    else:
+        # Serverless PostgreSQL (Neon) closes idle connections; recycle proactively and bound waits.
+        kwargs["pool_recycle"] = 300
+        kwargs["pool_timeout"] = 15
+        kwargs["connect_args"] = {"connect_timeout": 10}
     return kwargs
 
 
@@ -69,5 +76,6 @@ def check_database_connection() -> bool:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
         return True
-    except Exception:
+    except Exception as exc:
+        logger.warning("Database connectivity check failed: %s", type(exc).__name__)
         return False
