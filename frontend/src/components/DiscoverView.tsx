@@ -60,6 +60,7 @@ export function DiscoverView({
   const [maxEta, setMaxEta] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+  const [availableCuisines, setAvailableCuisines] = useState<string[]>([...CUISINES]);
   const [contextual, setContextual] =
     useState<ContextualRecommendationsResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -111,6 +112,44 @@ export function DiscoverView({
       cancelled = true;
     };
   }, [city, cuisine, isVeg, isJain, minRating, maxPrice, maxEta, openOnly]);
+
+  // Compute cuisines backed by real restaurants/dishes in the selected city so
+  // unsupported categories (e.g. North Indian / Street Food / Desserts in Chennai)
+  // are never shown as empty dead-end filters.
+  useEffect(() => {
+    let cancelled = false;
+    twiggyApi
+      .searchRestaurants({
+        city,
+        open_only: openOnly,
+        limit: 120,
+      })
+      .then((resp) => {
+        if (cancelled) return;
+        const present = Array.from(
+          new Set(resp.items.map((r) => r.cuisine).filter(Boolean)),
+        ).sort();
+        setAvailableCuisines(present);
+        if (cuisine && !present.includes(cuisine)) {
+          setCuisine("");
+          setActiveCategoryKey("all");
+        }
+      })
+      .catch(() => {
+        // Keep previous list on transient error.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [city, openOnly, cuisine]);
+
+  const visibleCategoryCards = useMemo(
+    () =>
+      CATEGORY_CARDS.filter(
+        (cat) => !cat.cuisineParam || availableCuisines.includes(cat.cuisineParam),
+      ),
+    [availableCuisines],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -392,7 +431,7 @@ export function DiscoverView({
         </div>
 
         <div className="no-scrollbar flex gap-4 overflow-x-auto pb-2 pt-1">
-          {CATEGORY_CARDS.map((cat) => {
+          {visibleCategoryCards.map((cat) => {
             const active = activeCategoryKey === cat.key;
             return (
               <button
@@ -529,7 +568,7 @@ export function DiscoverView({
                 className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-brand"
               >
                 <option value="">All cuisines</option>
-                {CUISINES.map((c) => (
+                {availableCuisines.map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>

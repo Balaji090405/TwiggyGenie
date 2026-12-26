@@ -147,3 +147,52 @@ class EvalTokenRequest(BaseModel):
 
 class EvalTokenResponse(BaseModel):
     token: str
+
+
+class AuthProvidersResponse(BaseModel):
+    google: bool
+    microsoft: bool
+    email_reset: bool
+    google_client_id: str | None = None
+
+
+class OAuthVerifyRequest(BaseModel):
+    """Verify a provider OIDC ID token or exchange an authorization code server-side."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id_token: str | None = Field(default=None, min_length=10, max_length=8192)
+    code: str | None = Field(default=None, min_length=4, max_length=2048)
+    redirect_uri: str | None = Field(default=None, max_length=512)
+    code_verifier: str | None = Field(default=None, max_length=256)
+    nonce: str | None = Field(default=None, max_length=256)
+
+
+class ForgotPasswordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: str = Field(min_length=3, max_length=255)
+
+    @field_validator("email")
+    @classmethod
+    def _validate_email(cls, value: str) -> str:
+        return _normalize_email(value)
+
+
+class ResetPasswordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=16, max_length=256)
+    new_password: str = Field(min_length=8, max_length=128)
+    confirm_password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def _check_strength(cls, value: str) -> str:
+        if not any(ch.isalpha() for ch in value) or not any(ch.isdigit() for ch in value):
+            raise ValueError("Password must include at least one letter and one number.")
+        return value
+
+
+class GenericMessageResponse(BaseModel):
+    message: str

@@ -15,6 +15,7 @@ def create_access_token(
     email: str,
     is_eval_user: bool = False,
     expires_minutes: int | None = None,
+    token_version: int = 0,
 ) -> str:
     """Issue a signed JWT access token compatible with API and future MCP auth."""
     settings = get_settings()
@@ -33,6 +34,7 @@ def create_access_token(
         "email": email,
         "is_eval": is_eval_user,
         "type": "access",
+        "tv": int(token_version),
         "iat": int(now.timestamp()),
         "exp": int((now + timedelta(minutes=ttl_minutes)).timestamp()),
     }

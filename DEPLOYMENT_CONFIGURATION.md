@@ -81,6 +81,21 @@
 | `RATE_LIMIT_ENABLED` | Optional | Enable sliding-window rate limiter (default: `true`) | `true` |
 | `ORDER_SIMULATOR_ENABLED` | Optional | Enable background order lifecycle simulator (default: `true`) | `true` |
 | `ORDER_LIFECYCLE_INTERVAL_SECONDS` | Optional | Seconds between order status advances (default: `30.0`) | `30.0` |
+| `GOOGLE_CLIENT_ID` | Optional | Google OAuth 2.0 Web Client ID (enables Continue with Google) | *(client id)* |
+| `GOOGLE_CLIENT_SECRET` | Optional | Google OAuth 2.0 Client Secret (backend only, never `NEXT_PUBLIC_*`) | *(secret)* |
+| `GOOGLE_REDIRECT_URI` | Optional | Exact Google callback URL (allow-listed server-side) | `https://twiggy-api.onrender.com/api/auth/oauth/google/callback` |
+| `MICROSOFT_CLIENT_ID` | Optional | Microsoft Entra ID Application (client) ID | *(client id)* |
+| `MICROSOFT_CLIENT_SECRET` | Optional | Microsoft Entra ID Client Secret (backend only) | *(secret)* |
+| `MICROSOFT_TENANT_ID` | Optional | Entra tenant (`common` for personal + org accounts) | `common` |
+| `MICROSOFT_REDIRECT_URI` | Optional | Exact Microsoft callback URL (allow-listed server-side) | `https://twiggy-api.onrender.com/api/auth/oauth/microsoft/callback` |
+| `SMTP_HOST` | Optional | SMTP server for password-reset emails (e.g. `smtp.gmail.com`) | `smtp.example.com` |
+| `SMTP_PORT` | Optional | SMTP port (`587` STARTTLS or `465` SSL) | `587` |
+| `SMTP_USERNAME` | Optional | SMTP account username | *(secret)* |
+| `SMTP_PASSWORD` | Optional | SMTP app password / API key (backend only) | *(secret)* |
+| `EMAIL_FROM` | Optional | Verified sender address for password-reset emails | `no-reply@your-domain.com` |
+| `PASSWORD_RESET_TTL_MINUTES` | Optional | Single-use reset token lifetime in minutes (clamped to `15–30`, default `20`) | `20` |
+
+> **OAuth & Password Reset Setup:** See [docs/OAUTH_AND_PASSWORD_RESET_SETUP.md](docs/OAUTH_AND_PASSWORD_RESET_SETUP.md) for Google Cloud Console, Microsoft Entra ID, and SMTP setup steps. All new auth tables (`oauth_accounts`, `password_reset_tokens`, `user_security_states`) are created non-destructively via `Base.metadata.create_all()`. Password resets immediately revoke older JWT sessions on both REST endpoints and `/mcp`.
 
 *(Render automatically injects `PORT` and `RENDER_EXTERNAL_HOSTNAME`.)*
 

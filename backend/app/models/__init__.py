@@ -1,5 +1,6 @@
 """SQLAlchemy ORM models package."""
 
+from app.models.auth_extra import OAuthAccount, PasswordResetToken, UserSecurityState
 from app.models.cart import Cart, CartItem
 from app.models.confirmation import OrderConfirmation
 from app.models.group_order import (
@@ -31,7 +32,10 @@ __all__ = [
     "Order",
     "OrderConfirmation",
     "OrderItem",
+    "OAuthAccount",
+    "PasswordResetToken",
     "Restaurant",
     "User",
     "UserProfile",
+    "UserSecurityState",
 ]

@@ -18,6 +18,7 @@ from app.schemas.auth import (
     UserProfileResponse,
     UserResponse,
 )
+from app.security.dependencies import get_user_token_version
 from app.security.jwt_auth import create_access_token
 from app.security.password import hash_password, verify_password
 from app.security.policy import normalize_allergens
@@ -115,6 +116,7 @@ def login_user(db: Session, payload: LoginRequest) -> AuthResponse:
         user_id=user.id,
         email=user.email,
         is_eval_user=user.is_eval_user,
+        token_version=get_user_token_version(db, user.id),
     )
     return AuthResponse(token=token, user=build_user_response(user))
 

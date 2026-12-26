@@ -9,6 +9,8 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 # (path_prefix, max_requests_per_window, window_seconds)
 DEFAULT_RATE_RULES: tuple[tuple[str, int, float], ...] = (
+    ("/api/auth/forgot-password", 5, 300.0),
+    ("/api/auth/reset-password", 10, 300.0),
     ("/api/auth/", 60, 60.0),
     ("/api/eval/token", 120, 60.0),
     ("/api/chat", 60, 60.0),

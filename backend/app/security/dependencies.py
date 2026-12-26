@@ -6,10 +6,20 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
-from app.models import User
+from app.models import User, UserSecurityState
 from app.security.jwt_auth import decode_access_token
 
 _bearer_scheme = HTTPBearer(auto_error=False)
+
+
+def get_user_token_version(db: Session, user_id: int) -> int:
+    """Return the user's current token version (0 when no security row exists yet)."""
+    ver = db.scalar(
+        select(UserSecurityState.token_version).where(
+            UserSecurityState.user_id == user_id
+        )
+    )
+    return int(ver) if ver is not None else 0
 
 
 def _resolve_user_from_token(token: str, db: Session) -> User:
@@ -31,6 +41,24 @@ def _resolve_user_from_token(token: str, db: Session) -> User:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authenticated user no longer exists.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    raw_tv = payload.get("tv", 0)
+    try:
+        token_version = int(raw_tv)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid token version claim.",
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from exc
+
+    current_version = get_user_token_version(db, user_id)
+    if token_version < current_version:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Session expired after password change. Please log in again.",
             headers={"WWW-Authenticate": "Bearer"},
         )
     return user

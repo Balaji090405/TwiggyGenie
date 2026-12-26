@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from app.models import User
+from app.models import User, UserSecurityState
 from app.security.jwt_auth import decode_access_token
 from mcp_server.context import (
     bind_authenticated_user_id,
@@ -80,12 +80,29 @@ class MCPBearerAuthMiddleware:
             await _send_unauthorized(send, "Invalid token subject claim.")
             return
 
+        try:
+            token_version = int(payload.get("tv", 0))
+        except (TypeError, ValueError):
+            await _send_unauthorized(send, "Invalid token version claim.")
+            return
+
         with mcp_db_session() as db:
             exists = db.scalar(select(User.id).where(User.id == user_id))
             if exists is None:
                 await _send_unauthorized(
                     send,
                     "Authenticated user no longer exists.",
+                )
+                return
+            current_tv = db.scalar(
+                select(UserSecurityState.token_version).where(
+                    UserSecurityState.user_id == user_id
+                )
+            )
+            if current_tv is not None and token_version < int(current_tv):
+                await _send_unauthorized(
+                    send,
+                    "Session expired after password change. Please log in again.",
                 )
                 return
 

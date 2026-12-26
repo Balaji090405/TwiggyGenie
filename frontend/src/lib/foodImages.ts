@@ -59,7 +59,6 @@ export const CATEGORY_CARDS: {
   { key: "seafood", label: "Seafood", cuisineParam: "Seafood", image: "/images/dishes/prawn-curry.jpg" },
   { key: "healthy", label: "Healthy", cuisineParam: "Healthy", image: "/images/dishes/quinoa-salad.jpg" },
   { key: "desserts", label: "Desserts", cuisineParam: "Desserts", image: "/images/dishes/gulab-jamun.jpg" },
-  { key: "chaat", label: "Chaat", cuisineParam: "Street Food", image: "/images/dishes/pani-puri.jpg" },
 ];
 
 const CUISINE_POOLS: Record<string, string[]> = {
@@ -286,7 +285,7 @@ export function categorizeDish(dishName: string): string {
     return "Healthy Bowls";
   if (low.includes("noodle") || low.includes("fried rice") || low.includes("manchurian") || low.includes("kung pao") || low.includes("chilli"))
     return "Indo-Chinese";
-  if (low.includes("pani puri") || low.includes("bhel") || low.includes("pav") || low.includes("dabeli") || low.includes("chaat") || low.includes("roll"))
-    return "Street Food & Chaat";
+  if (low.includes("pani puri") || low.includes("bhel") || low.includes("pav") || low.includes("dabeli") || low.includes("roll"))
+    return "Street Food";
   return "Main Course";
 }

@@ -37,7 +37,7 @@ MEAL_SLOTS: dict[str, dict[str, Any]] = {
     },
     "evening_snacks": {
         "label": "Evening Snacks",
-        "headline": "Crispy chaats & quick evening bites",
+        "headline": "Crispy street bites & quick evening snacks",
         "cuisines": ("Street Food", "Desserts", "Chinese"),
         "keywords": ("pani puri", "bhel", "pav", "dabeli", "chaat", "roll", "brownie", "chikki"),
     },

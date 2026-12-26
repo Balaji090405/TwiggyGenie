@@ -94,6 +94,35 @@ export const twiggyApi = {
 
   chatStatus: () => apiRequest<ChatStatus>("/api/chat/status", {}, false),
 
+  authProviders: () =>
+    apiRequest<{
+      google: boolean;
+      microsoft: boolean;
+      email_reset: boolean;
+      google_client_id: string | null;
+    }>("/api/auth/providers", {}, false),
+
+  oauthStartUrl: (provider: "google" | "microsoft") =>
+    `${API_BASE_URL}/api/auth/oauth/${provider}/start`,
+
+  forgotPassword: (email: string) =>
+    apiRequest<{ message: string }>(
+      "/api/auth/forgot-password",
+      { method: "POST", body: JSON.stringify({ email }) },
+      false,
+    ),
+
+  resetPassword: (payload: {
+    token: string;
+    new_password: string;
+    confirm_password: string;
+  }) =>
+    apiRequest<{ message: string }>(
+      "/api/auth/reset-password",
+      { method: "POST", body: JSON.stringify(payload) },
+      false,
+    ),
+
   signup: (payload: {
     name: string;
     email: string;

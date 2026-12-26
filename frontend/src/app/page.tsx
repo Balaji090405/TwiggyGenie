@@ -33,6 +33,7 @@ export default function Home() {
   const [booting, setBooting] = useState(true);
   const [tab, setTab] = useState<TabKey>("discover");
   const [initialGroupToken, setInitialGroupToken] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [cart, setCart] = useState<Cart | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [chatStatus, setChatStatus] = useState<ChatStatus | null>(null);
@@ -72,6 +73,31 @@ export default function Home() {
         setChatStatus(cs);
       } catch {
         setApiHealthy(false);
+      }
+
+      if (typeof window !== "undefined") {
+        // Capture OAuth JWT delivered via URL fragment (never sent to logs or Referer) and immediately strip it.
+        const hash = window.location.hash;
+        if (hash && hash.includes("oauth_token=")) {
+          const params = new URLSearchParams(hash.slice(1));
+          const oauthTok = params.get("oauth_token");
+          if (oauthTok) {
+            setStoredToken(oauthTok);
+          }
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        const searchParams = new URLSearchParams(window.location.search);
+        const errParam = searchParams.get("auth_error");
+        if (errParam) {
+          setAuthError(errParam);
+          searchParams.delete("auth_error");
+          const cleanQs = searchParams.toString();
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname + (cleanQs ? `?${cleanQs}` : ""),
+          );
+        }
       }
 
       if (getStoredToken()) {
@@ -205,7 +231,7 @@ export default function Home() {
           </div>
 
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <AuthPanel onAuthenticated={handleAuthenticated} />
+            <AuthPanel onAuthenticated={handleAuthenticated} externalError={authError} />
           </div>
         </main>
       </div>

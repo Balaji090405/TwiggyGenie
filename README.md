@@ -62,6 +62,22 @@ Copy `.env.example` to `.env` (never commit real secrets):
 | `GROQ_API_KEY` | Placeholder | Optional Groq tool-calling API key |
 | `GEMINI_API_KEY` | Placeholder | Optional Gemini API key |
 | `FRONTEND_URL` | `http://localhost:3000` | Allowed CORS origin(s) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REDIRECT_URI` | Placeholder | Optional Google OAuth 2.0 / OIDC login & signup |
+| `MICROSOFT_CLIENT_ID` / `MICROSOFT_CLIENT_SECRET` / `MICROSOFT_TENANT_ID` / `MICROSOFT_REDIRECT_URI` | Placeholder | Optional Microsoft Entra ID OAuth 2.0 / OIDC login & signup (`common` supports personal + org) |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD` / `EMAIL_FROM` | Placeholder | Optional SMTP delivery for Forgot / Reset Password emails |
+| `PASSWORD_RESET_TTL_MINUTES` | `20` | Expiry window for single-use password reset links (clamped to `15–30`) |
+
+### OAuth & Password Reset Setup
+
+Twiggy supports email/password authentication alongside optional **Google OAuth 2.0**, **Microsoft Entra ID OAuth 2.0**, and **SMTP-backed Forgot / Reset Password** flows:
+- **Callback URLs (local dev):**
+  - `http://127.0.0.1:8001/api/auth/oauth/google/callback`
+  - `http://127.0.0.1:8001/api/auth/oauth/microsoft/callback`
+- **Callback URLs (production):**
+  - `https://<your-backend>.onrender.com/api/auth/oauth/google/callback`
+  - `https://<your-backend>.onrender.com/api/auth/oauth/microsoft/callback`
+- Password resets use CSPRNG single-use SHA-256 hashed tokens (`password_reset_tokens`) and bump `user_security_states.token_version` to immediately revoke prior JWT sessions across both the REST API and `/mcp`.
+- See [docs/OAUTH_AND_PASSWORD_RESET_SETUP.md](docs/OAUTH_AND_PASSWORD_RESET_SETUP.md) for full Google Cloud Console, Microsoft Entra ID, and SMTP provider setup instructions.
 
 > **LLM Mode Transparency:** When neither `GROQ_API_KEY` nor `GEMINI_API_KEY` is configured, Genie runs in clearly labeled **Demo Mode (Deterministic)** using real MCP tools and backend guardrails — it never pretends an LLM is running.
 
