@@ -40,14 +40,25 @@ def _normalize_database_url(raw_url: str | None) -> str:
     return url
 
 
+DEFAULT_DEPLOYED_ORIGINS: tuple[str, ...] = (
+    "https://twiggy-genie-sooty-gamma.vercel.app",
+    "https://twiggy-genie-76tetnuvk-dev-9aca.vercel.app",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+)
+
+
 def _parse_allowed_origins(frontend_url: str) -> list[str]:
-    """Build CORS allow-list from configured frontend origin."""
+    """Build explicit CORS allow-list preserving FRONTEND_URL first (never wildcard with creds)."""
     origins: list[str] = []
     for item in frontend_url.split(","):
         origin = item.strip().rstrip("/")
         if origin and origin not in origins:
             origins.append(origin)
-    return origins or ["http://localhost:3000"]
+    for fallback in DEFAULT_DEPLOYED_ORIGINS:
+        if fallback not in origins and "*" not in origins:
+            origins.append(fallback)
+    return origins or list(DEFAULT_DEPLOYED_ORIGINS)
 
 
 def _resolve_jwt_secret(raw_secret: str | None, environment: str) -> str:
