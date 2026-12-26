@@ -150,22 +150,7 @@ class EvalTokenResponse(BaseModel):
 
 
 class AuthProvidersResponse(BaseModel):
-    google: bool
-    microsoft: bool
     email_reset: bool
-    google_client_id: str | None = None
-
-
-class OAuthVerifyRequest(BaseModel):
-    """Verify a provider OIDC ID token or exchange an authorization code server-side."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    id_token: str | None = Field(default=None, min_length=10, max_length=8192)
-    code: str | None = Field(default=None, min_length=4, max_length=2048)
-    redirect_uri: str | None = Field(default=None, max_length=512)
-    code_verifier: str | None = Field(default=None, max_length=256)
-    nonce: str | None = Field(default=None, max_length=256)
 
 
 class ForgotPasswordRequest(BaseModel):

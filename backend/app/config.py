@@ -152,13 +152,6 @@ class Settings(BaseModel):
     public_base_url: str = Field(
         default_factory=lambda: os.getenv("PUBLIC_BASE_URL", "")
     )
-    google_client_id: str = Field(default_factory=lambda: os.getenv("GOOGLE_CLIENT_ID", ""))
-    google_client_secret: str = Field(default_factory=lambda: os.getenv("GOOGLE_CLIENT_SECRET", ""))
-    google_redirect_uri: str = Field(default_factory=lambda: os.getenv("GOOGLE_REDIRECT_URI", ""))
-    microsoft_client_id: str = Field(default_factory=lambda: os.getenv("MICROSOFT_CLIENT_ID", ""))
-    microsoft_client_secret: str = Field(default_factory=lambda: os.getenv("MICROSOFT_CLIENT_SECRET", ""))
-    microsoft_tenant_id: str = Field(default_factory=lambda: os.getenv("MICROSOFT_TENANT_ID", "common"))
-    microsoft_redirect_uri: str = Field(default_factory=lambda: os.getenv("MICROSOFT_REDIRECT_URI", ""))
     smtp_host: str = Field(default_factory=lambda: os.getenv("SMTP_HOST", ""))
     smtp_port: int = Field(default_factory=lambda: int(os.getenv("SMTP_PORT", "587")))
     smtp_username: str = Field(default_factory=lambda: os.getenv("SMTP_USERNAME", ""))

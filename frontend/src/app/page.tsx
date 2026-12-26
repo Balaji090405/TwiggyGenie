@@ -136,28 +136,7 @@ export default function Home() {
     const init = async () => {
       try {
         if (typeof window !== "undefined") {
-          // Capture OAuth JWT delivered via URL fragment (never sent to logs or Referer) and immediately strip it.
-          const hash = window.location.hash;
-          if (hash && hash.includes("oauth_token=")) {
-            const params = new URLSearchParams(hash.slice(1));
-            const oauthTok = params.get("oauth_token");
-            if (oauthTok) {
-              setStoredToken(oauthTok);
-            }
-            window.history.replaceState(null, "", window.location.pathname + window.location.search);
-          }
           const searchParams = new URLSearchParams(window.location.search);
-          const errParam = searchParams.get("auth_error");
-          if (errParam) {
-            setAuthError(errParam);
-            searchParams.delete("auth_error");
-            const cleanQs = searchParams.toString();
-            window.history.replaceState(
-              null,
-              "",
-              window.location.pathname + (cleanQs ? `?${cleanQs}` : ""),
-            );
-          }
           const grp = searchParams.get("group");
           if (grp) {
             setInitialGroupToken(grp);

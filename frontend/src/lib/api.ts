@@ -184,15 +184,7 @@ export const twiggyApi = {
     apiRequest<ChatStatus>("/api/chat/status", {}, false, HEALTH_TIMEOUT_MS, 1),
 
   authProviders: () =>
-    apiRequest<{
-      google: boolean;
-      microsoft: boolean;
-      email_reset: boolean;
-      google_client_id: string | null;
-    }>("/api/auth/providers", {}, false),
-
-  oauthStartUrl: (provider: "google" | "microsoft") =>
-    `${API_BASE_URL}/api/auth/oauth/${provider}/start`,
+    apiRequest<{ email_reset: boolean }>("/api/auth/providers", {}, false),
 
   forgotPassword: (email: string) =>
     apiRequest<{ message: string }>(

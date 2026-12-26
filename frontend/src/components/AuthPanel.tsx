@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { twiggyApi, setStoredToken } from "@/lib/api";
 import {
   ALLERGEN_OPTIONS,
@@ -16,40 +17,6 @@ interface AuthPanelProps {
   externalError?: string | null;
 }
 
-function GoogleIcon() {
-  return (
-    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="#4285F4"
-        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
-      />
-      <path
-        fill="#34A853"
-        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M5.27 14.29A7.18 7.18 0 0 1 4.9 12c0-.79.14-1.56.37-2.29V6.62H1.29A11.97 11.97 0 0 0 0 12c0 1.92.46 3.74 1.29 5.38l3.98-3.09z"
-      />
-      <path
-        fill="#EA4335"
-        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
-      />
-    </svg>
-  );
-}
-
-function MicrosoftIcon() {
-  return (
-    <svg className="h-4 w-4 shrink-0" viewBox="0 0 21 21" aria-hidden="true">
-      <rect x="1" y="1" width="9" height="9" fill="#F25022" />
-      <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
-      <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
-      <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
-    </svg>
-  );
-}
-
 export function AuthPanel({
   onAuthenticated,
   onClose,
@@ -59,30 +26,14 @@ export function AuthPanel({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [city, setCity] = useState<string>("Chennai");
   const [address, setAddress] = useState("");
   const [diet, setDiet] = useState<DietType>("veg");
   const [allergens, setAllergens] = useState<string[]>([]);
   const [budget, setBudget] = useState("500");
   const [loading, setLoading] = useState(false);
-  const [oauthBusy, setOauthBusy] = useState<"google" | "microsoft" | null>(null);
   const [error, setError] = useState<string | null>(externalError);
-  const [providers, setProviders] = useState<{ google: boolean; microsoft: boolean } | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    twiggyApi
-      .authProviders()
-      .then((res) => {
-        if (!cancelled) setProviders({ google: res.google, microsoft: res.microsoft });
-      })
-      .catch(() => {
-        if (!cancelled) setProviders({ google: false, microsoft: false });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const toggleAllergen = (value: string) => {
     setAllergens((prev) =>
@@ -92,7 +43,7 @@ export function AuthPanel({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loading || oauthBusy) return;
+    if (loading) return;
     setError(null);
     setLoading(true);
     try {
@@ -118,23 +69,7 @@ export function AuthPanel({
     }
   };
 
-  const handleOAuth = (provider: "google" | "microsoft") => {
-    if (loading || oauthBusy) return;
-    setError(null);
-    const isConfigured = providers?.[provider];
-    if (isConfigured === false) {
-      const label = provider === "google" ? "Google" : "Microsoft";
-      setError(
-        `${label} sign-in is not currently available. Please continue with email and password, or try again later.`,
-      );
-      return;
-    }
-    setOauthBusy(provider);
-    window.location.assign(twiggyApi.oauthStartUrl(provider));
-  };
-
   const displayedError = error || externalError;
-  const busy = loading || oauthBusy !== null;
 
   return (
     <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm">
@@ -142,7 +77,7 @@ export function AuthPanel({
         <div className="flex gap-2 rounded-full bg-surface-muted p-1">
           <button
             type="button"
-            disabled={busy}
+            disabled={loading}
             onClick={() => {
               setMode("signup");
               setError(null);
@@ -157,7 +92,7 @@ export function AuthPanel({
           </button>
           <button
             type="button"
-            disabled={busy}
+            disabled={loading}
             onClick={() => {
               setMode("login");
               setError(null);
@@ -212,16 +147,26 @@ export function AuthPanel({
 
         <div>
           <label className="block text-xs font-medium text-muted">Password</label>
-          <input
-            required
-            type="password"
-            autoComplete={mode === "signup" ? "new-password" : "current-password"}
-            minLength={mode === "signup" ? 8 : 1}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder={mode === "signup" ? "Minimum 8 characters" : "Your password"}
-            className="mt-1 w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm outline-none focus:border-brand"
-          />
+          <div className="relative mt-1">
+            <input
+              required
+              type={showPassword ? "text" : "password"}
+              autoComplete={mode === "signup" ? "new-password" : "current-password"}
+              minLength={mode === "signup" ? 8 : 1}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={mode === "signup" ? "Minimum 8 characters" : "Your password"}
+              className="w-full rounded-xl border border-border bg-background px-3.5 py-2 pr-10 text-sm outline-none focus:border-brand"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute inset-y-0 right-0 flex items-center px-3 text-muted transition hover:text-foreground focus:outline-none"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
           {mode === "login" && (
             <div className="mt-1.5 flex justify-end">
               <Link
@@ -325,7 +270,7 @@ export function AuthPanel({
 
         <button
           type="submit"
-          disabled={busy}
+          disabled={loading}
           className="w-full rounded-xl bg-brand py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand/40 disabled:opacity-60"
         >
           {loading
@@ -335,41 +280,6 @@ export function AuthPanel({
               : "Log in to Twiggy"}
         </button>
       </form>
-
-      {/* Subtle Divider */}
-      <div className="my-5 flex items-center gap-3">
-        <span className="h-px flex-1 bg-border" />
-        <span className="text-[10px] font-semibold tracking-wider text-muted uppercase">
-          or continue with email
-        </span>
-        <span className="h-px flex-1 bg-border" />
-      </div>
-
-      {/* Official OAuth Provider Buttons */}
-      <div className="space-y-2.5">
-        <p className="text-center text-xs font-semibold text-muted">Continue with</p>
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => handleOAuth("google")}
-          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground shadow-xs transition hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:opacity-60"
-        >
-          <GoogleIcon />
-          {oauthBusy === "google" ? "Redirecting to Google…" : "Continue with Google"}
-        </button>
-
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => handleOAuth("microsoft")}
-          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground shadow-xs transition hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:opacity-60"
-        >
-          <MicrosoftIcon />
-          {oauthBusy === "microsoft"
-            ? "Redirecting to Microsoft…"
-            : "Continue with Microsoft"}
-        </button>
-      </div>
     </div>
   );
 }
