@@ -88,7 +88,7 @@ def create_app(
         allow_origin_regex=(
             None
             if allow_wildcard
-            else r"^https://twiggy-genie-[a-z0-9]+-dev-9aca\.vercel\.app$"
+            else r"^https://twiggy-?genie[a-z0-9-]*-dev-9aca\.vercel\.app$"
         ),
         allow_credentials=not allow_wildcard,
         allow_methods=["*"],

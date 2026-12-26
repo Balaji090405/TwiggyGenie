@@ -41,8 +41,7 @@ def _normalize_database_url(raw_url: str | None) -> str:
 
 
 DEFAULT_DEPLOYED_ORIGINS: tuple[str, ...] = (
-    "https://twiggy-genie-sooty-gamma.vercel.app",
-    "https://twiggy-genie-76tetnuvk-dev-9aca.vercel.app",
+    "https://twiggygeniec-accio.vercel.app",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 )

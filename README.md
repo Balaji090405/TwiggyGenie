@@ -125,6 +125,7 @@ Evaluation outputs:
 ## Deployment
 
 ### Live Production Endpoints
+- **Frontend (Vercel):** https://twiggygeniec-accio.vercel.app/
 - **GitHub Repository:** https://github.com/Balaji090405/TwiggyGenie
 - **Backend API (Render):** https://twiggy-api-wlha.onrender.com
 - **API Docs (Swagger):** https://twiggy-api-wlha.onrender.com/docs
