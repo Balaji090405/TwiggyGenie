@@ -20,6 +20,7 @@ DEFAULT_SQLITE_PATH = BACKEND_DIR / "twiggy.db"
 _PLACEHOLDER_SECRETS = {
     "",
     "replace-with-a-strong-random-secret",
+    "your-strong-random-jwt-secret",
     "changeme",
     "secret",
 }
@@ -119,6 +120,9 @@ class Settings(BaseModel):
     )
     order_simulator_enabled: bool = Field(
         default_factory=lambda: _parse_bool(os.getenv("ORDER_SIMULATOR_ENABLED"), True)
+    )
+    auto_import_dataset: bool = Field(
+        default_factory=lambda: _parse_bool(os.getenv("AUTO_IMPORT_DATASET"), True)
     )
     order_lifecycle_interval_seconds: float = Field(
         default_factory=lambda: float(os.getenv("ORDER_LIFECYCLE_INTERVAL_SECONDS", "30.0"))

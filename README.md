@@ -53,7 +53,8 @@ Copy `.env.example` to `.env` (never commit real secrets):
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | `sqlite:///./twiggy.db` | SQLite locally or `postgresql+psycopg://...` in deployment |
+| `DATABASE_URL` | `sqlite:///./twiggy.db` | SQLite locally or `postgresql+psycopg://...` in deployment (Neon / Render Postgres) |
+| `AUTO_IMPORT_DATASET` | `true` | Safely seeds `dataset/twiggy_genie_v1/` on startup **only** when restaurants or dishes are empty |
 | `JWT_SECRET` | Ephemeral CSPRNG in dev; **required** in prod | Shared JWT signing key for REST API and `/mcp` |
 | `HIGH_VALUE_ORDER_THRESHOLD` | `2000.0` | Orders above ₹2,000 require extra confirmation |
 | `ORDER_CONFIRMATION_TTL_MINUTES` | `5` | Expiry window for `preview_order` confirmations |
@@ -132,13 +133,21 @@ Evaluation outputs:
 
 ## Deployment
 
-### Backend (Docker / Render / Railway / Fly.io)
-- Dockerfile provided at [backend/Dockerfile](backend/Dockerfile).
-- Set `ENVIRONMENT=production`, a strong random `JWT_SECRET`, `DATABASE_URL=postgresql+psycopg://...`, `FRONTEND_URL=https://your-frontend.example`, and optional `GROQ_API_KEY`.
-- Install `psycopg[binary]` when using PostgreSQL.
-- Run `init_db()` and `scripts/import_dataset.py` once during release.
+### Live Production Endpoints
+- **GitHub Repository:** https://github.com/Balaji090405/TwiggyGenie
+- **Backend API (Render):** https://twiggy-api-wlha.onrender.com
+- **API Docs (Swagger):** https://twiggy-api-wlha.onrender.com/docs
+- **MCP Endpoint (Streamable HTTP):** `https://twiggy-api-wlha.onrender.com/mcp` *(requires `Authorization: Bearer <JWT>`)*
+- **Health Check:** https://twiggy-api-wlha.onrender.com/health
 
-### Frontend (Vercel / Netlify)
-- Set root directory to `frontend/`.
-- Configure `NEXT_PUBLIC_API_URL=https://your-backend.example`.
+### Backend (Render + Neon PostgreSQL)
+- Configured via [render.yaml](render.yaml) (`rootDir: backend`, `buildCommand: pip install -r requirements.txt`, `startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
+- Dockerfile also provided at [backend/Dockerfile](backend/Dockerfile).
+- Required Render env vars (never commit values): `ENVIRONMENT=production`, `DATABASE_URL` (Neon PostgreSQL URL — `postgres://` and `postgresql://` auto-normalize to `postgresql+psycopg://`), strong random `JWT_SECRET`, `FRONTEND_URL` (exact Vercel origin), `PUBLIC_BASE_URL=https://twiggy-api-wlha.onrender.com`.
+- On startup, `init_db()` creates missing tables non-destructively and `ensure_dataset_seeded_if_empty()` idempotently imports the 120 restaurants and 3,000 dishes **only if** the database is empty (no Render Shell required).
+
+### Frontend (Vercel)
+- Connect `Balaji090405/TwiggyGenie` (`main` branch).
+- Set **Root Directory** to `frontend`.
+- Set `NEXT_PUBLIC_API_URL=https://twiggy-api-wlha.onrender.com` (no trailing slash).
 - Build command: `npm run build`. Start command: `npm run start`.

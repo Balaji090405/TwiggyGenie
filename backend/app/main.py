@@ -1,6 +1,7 @@
 """FastAPI application entrypoint for the Twiggy Commerce API and MCP Server."""
 
 from contextlib import asynccontextmanager
+import logging
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,11 +15,14 @@ from app.api.health import router as health_router
 from app.api.orders import router as orders_router
 from app.api.recommendations import router as recommendations_router
 from app.api.restaurants import router as restaurants_router
-from app.config import get_settings
-from app.database import init_db
+from app.config import PROJECT_ROOT, get_settings
+from app.database import SessionLocal, init_db
 from app.security.rate_limit import SlidingWindowRateLimiter
+from app.services.dataset_importer import ensure_dataset_seeded_if_empty
 from app.services.order_simulator import OrderLifecycleSimulator
 from mcp_server import build_mcp_route, create_mcp_server
+
+logger = logging.getLogger("twiggy.startup")
 
 
 def create_app(
@@ -41,6 +45,13 @@ def create_app(
     async def lifespan(_app: FastAPI):
         if initialize_db:
             init_db()
+            if settings.auto_import_dataset:
+                try:
+                    with SessionLocal() as db:
+                        seed_info = ensure_dataset_seeded_if_empty(db, PROJECT_ROOT / "dataset")
+                        logger.info("Startup dataset check: %s", seed_info)
+                except Exception as exc:
+                    logger.warning("Startup dataset auto-import skipped: %s", exc)
         if run_simulator:
             simulator.start()
         async with mcp_server.session_manager.run():

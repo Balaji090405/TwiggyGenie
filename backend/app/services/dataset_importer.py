@@ -421,3 +421,54 @@ def discover_dataset_files(dataset_dir: Path) -> dict[str, Path | None]:
         elif found["intents"] is None and ("intent" in stem or "eval" in stem):
             found["intents"] = file_path
     return found
+
+
+def ensure_dataset_seeded_if_empty(db: Session, dataset_dir: Path) -> dict[str, Any]:
+    """Idempotently seed the database only when restaurants or dishes are missing.
+
+    Safe for production startup (e.g. Render Free Tier without shell access):
+    never overwrites or deletes records when both tables are already populated.
+    """
+    existing_restaurants = int(db.scalar(select(func.count(Restaurant.id))) or 0)
+    existing_dishes = int(db.scalar(select(func.count(Dish.id))) or 0)
+    if existing_restaurants > 0 and existing_dishes > 0:
+        return {
+            "seeded": False,
+            "reason": "already_populated",
+            "restaurants": existing_restaurants,
+            "dishes": existing_dishes,
+        }
+
+    discovered = discover_dataset_files(dataset_dir)
+    restaurants_path = discovered["restaurants"]
+    dishes_path = discovered["dishes"]
+    if restaurants_path is None or dishes_path is None:
+        return {
+            "seeded": False,
+            "reason": "dataset_files_not_found",
+            "restaurants": existing_restaurants,
+            "dishes": existing_dishes,
+        }
+
+    summary = ImportSummary()
+    rest_map, summary = import_restaurants_records(
+        db,
+        load_records(restaurants_path),
+        summary=summary,
+        dry_run=False,
+    )
+    summary = import_dishes_records(
+        db,
+        load_records(dishes_path),
+        restaurant_map=rest_map,
+        summary=summary,
+        dry_run=False,
+    )
+    return {
+        "seeded": True,
+        "restaurants_created": summary.restaurants_created,
+        "restaurants_updated": summary.restaurants_updated,
+        "dishes_created": summary.dishes_created,
+        "dishes_updated": summary.dishes_updated,
+        "error_count": len(summary.errors),
+    }
