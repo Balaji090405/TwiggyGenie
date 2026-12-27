@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Compass,
   LogOut,
@@ -23,28 +23,30 @@ import { OrdersView } from "@/components/OrdersView";
 import { ProfileView } from "@/components/ProfileView";
 import { ToastBanner } from "@/components/ToastBanner";
 import { getStoredToken, setStoredToken, twiggyApi } from "@/lib/api";
+import { BACKEND_STATE_LABELS } from "@/lib/backendHealth";
 import { HERO_FOOD_IMAGE } from "@/lib/foodImages";
+import { useBackendHealth } from "@/lib/useBackendHealth";
 import type { Cart, ChatStatus, Order, User } from "@/lib/types";
 
 type TabKey = "discover" | "genie" | "groups" | "cart" | "orders" | "profile";
 
 export default function Home() {
   const [user, setUser] = useState<User | null>(null);
-  const [booting, setBooting] = useState(true);
   const [tab, setTab] = useState<TabKey>("discover");
   const [initialGroupToken, setInitialGroupToken] = useState<string | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
   const [cart, setCart] = useState<Cart | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [chatStatus, setChatStatus] = useState<ChatStatus | null>(null);
-  const [apiState, setApiState] = useState<
-    "connecting" | "waking" | "connected" | "timeout" | "degraded" | "offline"
-  >("connecting");
-  const [apiStatusMessage, setApiStatusMessage] = useState<string | null>(null);
   const [toast, setToast] = useState<{
     message: string;
     tone: "success" | "error";
   } | null>(null);
+
+  const userRef = useRef<User | null>(null);
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
 
   const showToast = useCallback(
     (message: string, tone: "success" | "error" = "success") => {
@@ -60,135 +62,70 @@ export default function Home() {
   }, [toast]);
 
   const loadUserData = useCallback(async () => {
-    const [c, o] = await Promise.all([twiggyApi.getCart(), twiggyApi.listOrders()]);
-    setCart(c);
-    setOrders(o);
-  }, []);
-
-  const checkApiHealth = useCallback(async (resetIndicator = false) => {
-    if (resetIndicator) {
-      setApiState("connecting");
-      setApiStatusMessage(null);
+    const [cartResult, ordersResult] = await Promise.allSettled([
+      twiggyApi.getCart(),
+      twiggyApi.listOrders(),
+    ]);
+    if (cartResult.status === "fulfilled") {
+      setCart(cartResult.value);
+    } else {
+      console.error("[Twiggy] Cart load failed:", cartResult.reason);
     }
-    const wakingTimer = setTimeout(() => {
-      setApiState((prev) => (prev === "connecting" ? "waking" : prev));
-    }, 3500);
-    try {
-      const [h, cs] = await Promise.all([
-        twiggyApi.health(),
-        twiggyApi.chatStatus().catch(() => null),
-      ]);
-      const ok = h.status === "ok";
-      setApiState(ok ? "connected" : "degraded");
-      if (cs) setChatStatus(cs);
-      setApiStatusMessage(
-        ok ? null : "Backend is up, but database reported unavailable.",
-      );
-    } catch (err) {
-      const status = (err as { status?: number })?.status;
-      setApiState(status === 408 ? "timeout" : status && status >= 500 ? "degraded" : "offline");
-      setApiStatusMessage(
-        err instanceof Error
-          ? err.message
-          : "Unable to reach the backend API.",
-      );
-    } finally {
-      clearTimeout(wakingTimer);
+    if (ordersResult.status === "fulfilled") {
+      setOrders(ordersResult.value);
+    } else {
+      console.error("[Twiggy] Orders load failed:", ordersResult.reason);
     }
   }, []);
 
+  const initializeAfterOnline = useCallback(
+    async (recoveredFromOutage: boolean) => {
+      // Load Genie AI availability independently so failures never block the app.
+      void twiggyApi
+        .chatStatus()
+        .then((cs) => setChatStatus(cs))
+        .catch((err) => console.error("[Twiggy] Chat status check failed:", err));
+
+      const existingToken = getStoredToken();
+      if (!existingToken) return;
+
+      if (!userRef.current) {
+        try {
+          const me = await twiggyApi.me();
+          setUser(me);
+          setAuthError(null);
+          await loadUserData();
+        } catch (err) {
+          console.error("[Twiggy] Session restore failed:", err);
+          const status = (err as { status?: number })?.status;
+          if (status === 401 || status === 403) {
+            setStoredToken(null);
+          }
+        }
+      } else if (recoveredFromOutage) {
+        await loadUserData();
+      }
+    },
+    [loadUserData],
+  );
+
+  const { state: backendState, statusDetail: backendStatusDetail } = useBackendHealth({
+    onOnline: (recovered) => {
+      void initializeAfterOnline(recovered);
+    },
+  });
+
+  // Read optional URL params synchronously on mount without blocking login/signup rendering.
   useEffect(() => {
-    let cancelled = false;
-    // Kick off health check in the background — never block login/signup UI on cold starts.
-    const wakingTimer = setTimeout(() => {
-      if (!cancelled) {
-        setApiState((prev) => (prev === "connecting" ? "waking" : prev));
-      }
-    }, 3500);
-    const healthProbe = async () => {
-      try {
-        const [h, cs] = await Promise.all([
-          twiggyApi.health(),
-          twiggyApi.chatStatus().catch(() => null),
-        ]);
-        if (cancelled) return;
-        const ok = h.status === "ok";
-        setApiState(ok ? "connected" : "degraded");
-        if (cs) setChatStatus(cs);
-        setApiStatusMessage(
-          ok ? null : "Backend is up, but database reported unavailable.",
-        );
-      } catch (err) {
-        if (cancelled) return;
-        const status = (err as { status?: number })?.status;
-        setApiState(status === 408 ? "timeout" : status && status >= 500 ? "degraded" : "offline");
-        setApiStatusMessage(
-          err instanceof Error
-            ? err.message
-            : "Unable to reach the backend API.",
-        );
-      } finally {
-        clearTimeout(wakingTimer);
-      }
-    };
-    void healthProbe();
-
-    const init = async () => {
-      try {
-        if (typeof window !== "undefined") {
-          const searchParams = new URLSearchParams(window.location.search);
-          const grp = searchParams.get("group");
-          if (grp) {
-            setInitialGroupToken(grp);
-            setTab("groups");
-          }
-        }
-
-        const existingToken = getStoredToken();
-        if (existingToken) {
-          try {
-            const me = await twiggyApi.me();
-            if (!cancelled) {
-              setUser(me);
-              await loadUserData().catch((err) => {
-                console.error("[Twiggy] Initial cart/orders load failed:", err);
-              });
-            }
-          } catch (err) {
-            console.error("[Twiggy] Session restore failed:", err);
-            const status = (err as { status?: number })?.status;
-            // Only drop stored token on explicit auth failure; keep it on transient timeout/network error.
-            if (status === 401 || status === 403) {
-              setStoredToken(null);
-            } else if (!cancelled) {
-              setAuthError(
-                "Could not verify your session right now. Please sign in or retry once the server is ready.",
-              );
-            }
-          }
-        }
-      } catch (err) {
-        console.error("[Twiggy] Startup error:", err);
-      } finally {
-        if (!cancelled) {
-          setBooting(false);
-        }
-      }
-    };
-
-    // Absolute safety cap so splash screen can never remain visible indefinitely.
-    const safetyTimer = setTimeout(() => {
-      if (!cancelled) setBooting(false);
-    }, 10_000);
-
-    void init().finally(() => clearTimeout(safetyTimer));
-
-    return () => {
-      cancelled = true;
-      clearTimeout(safetyTimer);
-      clearTimeout(wakingTimer);
-    };
-  }, [loadUserData]);
+    if (typeof window === "undefined") return;
+    const grp = new URLSearchParams(window.location.search).get("group");
+    if (grp) {
+      queueMicrotask(() => {
+        setInitialGroupToken(grp);
+        setTab("groups");
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (!user) return;
@@ -235,57 +172,29 @@ export default function Home() {
   const cartCount =
     cart?.items.reduce((acc, item) => acc + item.quantity, 0) || 0;
 
-  if (booting) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-background">
-        <BrandLogo />
-        <p className="text-xs font-medium text-muted">Setting the table…</p>
-      </div>
-    );
-  }
-
   if (!user) {
+    const statusLabel = BACKEND_STATE_LABELS[backendState];
+    const dotClass =
+      backendState === "online"
+        ? "bg-emerald-500"
+        : backendState === "unavailable"
+          ? "bg-rose-500 animate-pulse"
+          : "bg-amber-400 animate-pulse";
+
     return (
       <div className="min-h-screen flex flex-col bg-background">
         <header className="sticky top-0 z-20 border-b border-border bg-surface/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
             <BrandLogo />
-            <div className="flex items-center gap-2">
-              <span
-                title={apiStatusMessage || undefined}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted"
-              >
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    apiState === "connected"
-                      ? "bg-emerald-500"
-                      : apiState === "connecting" || apiState === "waking"
-                        ? "bg-amber-400 animate-pulse"
-                        : "bg-rose-500"
-                  }`}
-                />
-                {apiState === "connected"
-                  ? "Live API ready"
-                  : apiState === "waking"
-                    ? "Server waking up…"
-                    : apiState === "connecting"
-                      ? "Connecting…"
-                      : apiState === "timeout"
-                        ? "Request timed out"
-                        : apiState === "degraded"
-                          ? "Server error"
-                          : "API offline"}
-              </span>
-              {(apiState === "offline" || apiState === "timeout" || apiState === "degraded") && (
-                <button
-                  type="button"
-                  onClick={() => void checkApiHealth(true)}
-                  className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-brand transition hover:border-brand hover:bg-brand-soft"
-                >
-                  Retry
-                </button>
-              )}
-            </div>
+            <span
+              role="status"
+              aria-live="polite"
+              title={backendStatusDetail || undefined}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted"
+            >
+              <span className={`h-2 w-2 rounded-full ${dotClass}`} />
+              {statusLabel}
+            </span>
           </div>
         </header>
 
@@ -329,7 +238,11 @@ export default function Home() {
           </div>
 
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <AuthPanel onAuthenticated={handleAuthenticated} externalError={authError} />
+            <AuthPanel
+              onAuthenticated={handleAuthenticated}
+              externalError={authError}
+              backendState={backendState}
+            />
           </div>
         </main>
       </div>
@@ -416,6 +329,16 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {backendState !== "online" && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs font-medium text-amber-900"
+        >
+          {BACKEND_STATE_LABELS[backendState]} Reconnecting automatically — no refresh needed.
+        </div>
+      )}
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-6 sm:px-6 md:pb-10">
         {tab === "discover" && (

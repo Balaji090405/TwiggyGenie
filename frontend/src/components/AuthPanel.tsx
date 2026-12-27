@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { twiggyApi, setStoredToken } from "@/lib/api";
+import type { BackendHealthState } from "@/lib/backendHealth";
 import {
   ALLERGEN_OPTIONS,
   CITIES,
@@ -15,12 +16,14 @@ interface AuthPanelProps {
   onAuthenticated: (user: User) => void;
   onClose?: () => void;
   externalError?: string | null;
+  backendState?: BackendHealthState;
 }
 
 export function AuthPanel({
   onAuthenticated,
   onClose,
   externalError = null,
+  backendState = "online",
 }: AuthPanelProps) {
   const [mode, setMode] = useState<"login" | "signup">("signup");
   const [name, setName] = useState("");
@@ -41,9 +44,18 @@ export function AuthPanel({
     );
   };
 
+  const isBackendReady = backendState === "online";
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (loading) return;
+    if (!isBackendReady) {
+      // Do not send duplicate/failing login or signup requests while Render is waking up; preserve input.
+      setError(
+        "The server is starting up. Your details are saved — please submit again once the status shows API Online.",
+      );
+      return;
+    }
     setError(null);
     setLoading(true);
     try {
@@ -69,7 +81,9 @@ export function AuthPanel({
     }
   };
 
-  const displayedError = error || externalError;
+  const isWaitingMessage =
+    typeof error === "string" && error.startsWith("The server is starting up.");
+  const displayedError = isBackendReady && isWaitingMessage ? externalError : error || externalError;
 
   return (
     <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm">
@@ -262,6 +276,20 @@ export function AuthPanel({
           </>
         )}
 
+        {!isBackendReady && (
+          <p
+            role="status"
+            aria-live="polite"
+            className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
+          >
+            {backendState === "db_connecting"
+              ? "Connecting to the database — almost ready…"
+              : backendState === "unavailable"
+                ? "Server is temporarily unavailable. Checking automatically every few seconds…"
+                : "Server is waking up. You can fill in your details now — sign-in will be ready automatically."}
+          </p>
+        )}
+
         {displayedError && (
           <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
             {displayedError}
@@ -275,9 +303,11 @@ export function AuthPanel({
         >
           {loading
             ? "Please wait…"
-            : mode === "signup"
-              ? "Create Twiggy account"
-              : "Log in to Twiggy"}
+            : !isBackendReady
+              ? "Waiting for server…"
+              : mode === "signup"
+                ? "Create Twiggy account"
+                : "Log in to Twiggy"}
         </button>
       </form>
     </div>

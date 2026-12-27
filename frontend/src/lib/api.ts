@@ -171,13 +171,13 @@ async function apiRequest<T>(
 export const twiggyApi = {
   baseUrl: API_BASE_URL,
 
-  health: () =>
+  health: (maxRetries = 0) =>
     apiRequest<{ status: string; version: string; database: { status: string; dialect?: string } }>(
       "/health",
       {},
       false,
       HEALTH_TIMEOUT_MS,
-      1,
+      maxRetries,
     ),
 
   chatStatus: () =>
